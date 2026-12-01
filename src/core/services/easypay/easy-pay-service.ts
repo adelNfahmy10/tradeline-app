@@ -1,5 +1,11 @@
 import { HttpClient } from '@angular/common/http';
-import { effect, inject, Injectable, signal, WritableSignal } from '@angular/core';
+import {
+  effect,
+  inject,
+  Injectable,
+  signal,
+  WritableSignal,
+} from '@angular/core';
 import { environment } from 'src/environments/environment.prod';
 
 @Injectable({
@@ -18,47 +24,62 @@ export class EasyPayService {
     effect(() => {
       this.loadTradeIn();
       this.loadOffers();
-      this.loadTypes()
+      this.loadTypes();
     });
   }
 
   private loadTradeIn() {
-    this._HttpClient.get<any>(`${environment.baseUrl}easypay_tradein_calculator/`).subscribe({
-      next: (res) => {
-        this.tradeInArr.set(res);
-      }
-    });
+    this._HttpClient
+      .get<any>(`${environment.baseUrl}easypay_tradein_calculator/`)
+      .subscribe({
+        next: (res) => {
+          this.tradeInArr.set(res);
+        },
+      });
   }
 
   private loadOffers() {
-    this._HttpClient.get<any>(`${environment.baseUrl}easypay_offers/`).subscribe({
-      next: (res) => {
-        this.offerArr.set(res);
-      }
-    });
+    this._HttpClient
+      .get<any>(`${environment.baseUrl}easypay_offers/`)
+      .subscribe({
+        next: (res) => {
+          this.offerArr.set(res);
+        },
+      });
   }
 
-  loadOldDevice(dev?:any) {
-    this._HttpClient.get<any>(`${environment.baseUrl}trade_in_device_old/?device_type_key=${dev}`).subscribe({
-      next: (res) => {
-        this.oldDevicesArr.set(res);
-      }
-    });
+  loadOldDevice(dev?: any) {
+    this._HttpClient
+      .get<any>(
+        `${environment.baseUrl}trade_in_device_old/?device_type_key=${dev}`
+      )
+      .subscribe({
+        next: (res) => {
+          this.oldDevicesArr.set(res);
+          console.log(res);
+        },
+      });
   }
 
-  loadNewDevice(dev?:any) {
-    this._HttpClient.get<any>(`${environment.baseUrl}trade_in_device_new/?device_type_key=${dev}`).subscribe({
-      next: (res) => {
-        this.newDevicesArr.set(res);
-      }
-    });
+  loadNewDevice(dev?: any) {
+    this._HttpClient
+      .get<any>(
+        `${environment.baseUrl}trade_in_device_new/?device_type_key=${dev}`
+      )
+      .subscribe({
+        next: (res) => {
+          this.newDevicesArr.set(res);
+        },
+      });
   }
 
   loadTypes() {
-    this._HttpClient.get<any>(`${environment.baseUrl}trade_in_device_type/`).subscribe({
-      next: (res) => {
-        this.typesArr.set(res);
-      }
-    });
+    this._HttpClient
+      .get<any>(`${environment.baseUrl}trade_in_device_type/`)
+      .subscribe({
+        next: (res) => {
+          this.typesArr.set(res);
+        },
+      });
   }
 }
