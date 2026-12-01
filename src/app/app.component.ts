@@ -1,5 +1,12 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, effect, inject, OnInit, AfterViewInit } from '@angular/core';
+import {
+  Component,
+  effect,
+  inject,
+  OnInit,
+  AfterViewInit,
+  signal,
+} from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
 import { SplashScreen } from '@capacitor/splash-screen';
@@ -96,7 +103,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   // USER DATA
   // ==========================================
 
-  userName: string | null = localStorage.getItem('userName');
+  userName = this._AuthService.userName;
 
   phone: string | null = localStorage.getItem('phone');
 
@@ -195,7 +202,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   async ngAfterViewInit(): Promise<void> {
     if (Capacitor.isNativePlatform()) {
-      await new Promise<void>(resolve => {
+      await new Promise<void>((resolve) => {
         requestAnimationFrame(() => resolve());
       });
 
@@ -208,7 +215,6 @@ export class AppComponent implements OnInit, AfterViewInit {
   // ==========================================
 
   getPoints(): void {
-    this.userName = localStorage.getItem('userName');
     this.phone = localStorage.getItem('phone');
 
     const currentPhone = this.phone;

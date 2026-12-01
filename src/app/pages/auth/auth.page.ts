@@ -120,6 +120,7 @@ export class AuthPage {
             `${user.firstname} ${user.lastname}`
           );
           localStorage.setItem('phone', user.phone);
+          this._AuthService.setUserName(`${user.firstname} ${user.lastname}`);
 
           this._PointsService.getPointsToken().subscribe({
             next: (res) => {
@@ -156,8 +157,6 @@ export class AuthPage {
               tapToDismiss: true,
             }
           );
-          
-          // this._ToastrService.success(`Welcome, ${localStorage.getItem('userName')}`);
 
           this._Router.navigate(['/home']);
           this.loginForm.reset();
@@ -193,6 +192,7 @@ export class AuthPage {
             `${user.firstname} ${user.lastname}`
           );
           localStorage.setItem('phone', user.phone);
+          this._AuthService.setUserName(`${user.firstname} ${user.lastname}`);
         })
       )
       .subscribe({
@@ -209,7 +209,7 @@ export class AuthPage {
               tapToDismiss: true,
             }
           );
-          this._Router.navigate(['/tabs/explore']);
+          this._Router.navigate(['/home']);
           this.signupForm.reset();
         },
         error: (err) => {

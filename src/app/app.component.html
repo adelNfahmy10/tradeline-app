@@ -20,7 +20,7 @@
               <span class="profile-eyebrow">TRADELINE STORES</span>
 
               <ion-list-header>
-                {{ userName || "Welcome Back" }}
+                {{ userName() || "Welcome Back" }}
               </ion-list-header>
 
               <div class="user-points">
@@ -105,7 +105,7 @@
     }
 
     <!-- Main Content -->
-    <ion-router-outlet id="main-content"  [animated]="false"></ion-router-outlet>
+    <ion-router-outlet id="main-content" [animated]="false"></ion-router-outlet>
 
     <!-- Loading Screen -->
     <ngx-spinner
