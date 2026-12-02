@@ -37,6 +37,7 @@ ion-menu.app-side-menu {
 
   min-height: 100%;
   margin: 0;
+  padding-top: 0;
   // padding: 0 16px 20px;
 
   background: transparent;
@@ -55,7 +56,7 @@ ion-menu.app-side-menu {
   @supports (padding-top: env(safe-area-inset-top)) {
     padding-top: calc(34px + env(safe-area-inset-top));
   }
-  
+
   margin-bottom: 25px;
 
   border-bottom: 1px solid var(--menu-divider);
