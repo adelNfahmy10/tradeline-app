@@ -1,16 +1,1521 @@
+// $main-color: #0e7d3f;
+// $second-color: #017943;
+
+
+// ion-header ion-toolbar{
+//   padding: 0 !important;
+// }
+
+// .auth-heading {
+//   position: relative;
+//   text-align: left;
+//   margin: 16px 0;
+//   // padding: 0 20px;
+
+//   .auth-eyebrow {
+//     display: inline-flex;
+//     align-items: center;
+//     gap: 8px;
+//     padding: 7px 12px;
+//     margin-bottom: 16px;
+//     border: 1px solid rgba(14, 125, 63, 0.15);
+//     border-radius: 30px;
+//     background: rgba(14, 125, 63, 0.07);
+//     color: $main-color;
+//     font-size: 10px;
+//     font-weight: 800;
+//     letter-spacing: 1.8px;
+
+//     &::before {
+//       content: "";
+//       width: 6px;
+//       height: 6px;
+//       border-radius: 50%;
+//       background: $main-color;
+//     }
+//   }
+
+//   .auth-title {
+//     margin: 0 0 10px;
+//     color: var(--auth-text);
+//     font-size: clamp(28px, 6vw, 33px);
+//     font-weight: 850;
+//     letter-spacing: -1px;
+//     line-height: 1.2;
+//   }
+
+//   .auth-subtitle {
+//     max-width: 320px;
+//     margin: 0;
+//     color: var(--auth-muted);
+//     font-size: 13px;
+//     line-height: 1.8;
+//   }
+
+//   &::after {
+//     content: "";
+//     display: block;
+//     width: 42px;
+//     height: 3px;
+//     margin-top: 18px;
+//     border-radius: 10px;
+//     background: linear-gradient(90deg, $main-color, #58b77b);
+//   }
+// }
+
+// .forget-link {
+//   width: fit-content !important;
+//   color: var(--auth-muted);
+//   font-size: 13px;
+//   transition: color 0.2s ease;
+
+//   &:hover,
+//   &:active {
+//     color: $main-color;
+//   }
+// }
+
+// h6 {
+//   font-size: 14px;
+// }
+
+// .text-danger {
+//   font-size: 12px;
+// }
+
+// .social-icon {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   gap: 14px;
+//   padding-top: 20px;
+//   border-top: 1px solid var(--auth-border);
+
+//   a {
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     width: 44px;
+//     height: 44px;
+//     flex-shrink: 0;
+
+//     border: 1px solid rgba(14, 125, 63, 0.12);
+//     border-radius: 14px;
+
+//     background: rgba(14, 125, 63, 0.09);
+//     color: $main-color;
+
+//     text-decoration: none;
+//     -webkit-tap-highlight-color: transparent;
+
+//     transition: transform 0.15s ease, background 0.15s ease,
+//       border-color 0.15s ease;
+
+//     i {
+//       font-size: 18px;
+//     }
+
+//     &:active {
+//       background: $main-color;
+//       border-color: $main-color;
+//       color: #fff;
+//       transform: scale(0.92);
+//     }
+//   }
+// }
+
+// :host-context(html.ion-palette-dark) {
+//   .social-icon a {
+//     background: rgba(14, 125, 63, 0.16);
+//     border-color: rgba(14, 125, 63, 0.25);
+//     color: #55c987;
+
+//     &:active {
+//       background: $main-color;
+//       border-color: $main-color;
+//       color: #fff;
+//     }
+//   }
+// }
+
+// .tvc-card {
+//   overflow: hidden;
+//   border: 1px solid var(--auth-border);
+//   border-radius: 18px;
+//   background: var(--auth-soft);
+//   direction: rtl;
+//   text-align: right;
+
+//   .tvc-header {
+//     display: flex;
+//     align-items: center;
+//     gap: 12px;
+//     padding: 16px;
+//     border-bottom: 1px solid var(--auth-border);
+//     background: var(--auth-surface);
+
+//     .tvc-icon {
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       width: 42px;
+//       height: 42px;
+//       flex-shrink: 0;
+//       border-radius: 13px;
+//       background: rgba(14, 125, 63, 0.1);
+//       color: $main-color;
+//       font-size: 18px;
+//     }
+
+//     .tvc-heading {
+//       span {
+//         display: block;
+//         margin-bottom: 3px;
+//         color: $main-color;
+//         font-size: 10px;
+//         font-weight: 800;
+//         letter-spacing: 1px;
+//         direction: ltr;
+//         text-align: right;
+//       }
+
+//       h3 {
+//         margin: 0;
+//         color: var(--auth-text);
+//         font-size: 16px;
+//         font-weight: 800;
+//       }
+//     }
+//   }
+
+//   .tvc-content {
+//     padding: 17px 16px;
+
+//     > p {
+//       margin: 0 0 13px;
+//       color: var(--auth-muted);
+//       font-size: 12px;
+//       line-height: 1.9;
+//       text-align: justify;
+//     }
+//   }
+
+//   .tvc-points {
+//     display: flex;
+//     align-items: flex-start;
+//     gap: 11px;
+//     margin: 17px 0;
+//     padding: 14px;
+//     border: 1px solid rgba(14, 125, 63, 0.16);
+//     border-radius: 13px;
+//     background: rgba(14, 125, 63, 0.06);
+
+//     .points-icon {
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       width: 35px;
+//       height: 35px;
+//       flex-shrink: 0;
+//       border-radius: 10px;
+//       background: rgba(14, 125, 63, 0.12);
+//       color: $main-color;
+//     }
+
+//     h4 {
+//       margin: 0 0 7px;
+//       color: var(--auth-text);
+//       font-size: 13px;
+//       font-weight: 800;
+//     }
+
+//     p {
+//       margin: 0 0 7px;
+//       color: var(--auth-muted);
+//       font-size: 12px;
+//       line-height: 1.8;
+
+//       &:last-child {
+//         margin-bottom: 0;
+//       }
+//     }
+
+//     strong {
+//       color: $main-color;
+//       font-weight: 800;
+//     }
+//   }
+
+//   .tvc-terms {
+//     h4 {
+//       display: flex;
+//       align-items: center;
+//       gap: 7px;
+//       margin: 0 0 10px;
+//       color: var(--auth-text);
+//       font-size: 13px;
+//       font-weight: 800;
+
+//       i {
+//         color: $main-color;
+//       }
+//     }
+
+//     ul {
+//       margin: 0;
+//       padding: 0 18px 0 0;
+//       list-style: none;
+
+//       li {
+//         position: relative;
+//         margin-bottom: 8px;
+//         padding-right: 13px;
+//         color: var(--auth-muted);
+//         font-size: 11px;
+//         line-height: 1.8;
+
+//         &::before {
+//           position: absolute;
+//           top: 9px;
+//           right: 0;
+//           width: 5px;
+//           height: 5px;
+//           border-radius: 50%;
+//           background: $main-color;
+//           content: "";
+//         }
+
+//         &:last-child {
+//           margin-bottom: 0;
+//         }
+//       }
+//     }
+//   }
+
+//   .tvc-footer {
+//     padding: 13px 12px;
+//     border-top: 1px solid var(--auth-border);
+//     background: var(--auth-surface);
+//     direction: ltr;
+//     text-align: center;
+
+//     p {
+//       margin: 0;
+//       color: var(--auth-muted);
+//       font-size: 11px;
+//       line-height: 1.7;
+//     }
+
+//     a {
+//       color: $main-color;
+//       font-weight: 800;
+//       text-decoration: none;
+
+//       &:hover {
+//         text-decoration: underline;
+//       }
+//     }
+//   }
+// }
+
+// .auth-back {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 11px;
+
+//   width: fit-content;
+//   margin: 25px auto 5px;
+//   padding: 7px 14px;
+
+//   cursor: pointer;
+//   -webkit-tap-highlight-color: transparent;
+
+//   .back-icon {
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+
+//     width: 32px;
+//     height: 32px;
+//     border-radius: 50%;
+
+//     background: rgba(14, 125, 63, 0.12);
+//     color: $main-color;
+
+//     i {
+//       font-size: 12px;
+//     }
+//   }
+
+//   .back-text {
+//     color: var(--auth-text);
+//     font-size: 13px;
+//     font-weight: 700;
+//     letter-spacing: 0.2px;
+//   }
+
+//   &:active {
+//     opacity: 0.65;
+//     transform: scale(0.97);
+//   }
+// }
+
+// .custom-segment {
+//   --background: transparent;
+
+//   ion-segment-button {
+//     --background: transparent;
+//     --background-checked: transparent;
+//     --color: #777777;
+//     --color-checked: #00723c;
+//     --indicator-color: #00723c;
+//     --indicator-height: 3px;
+
+//     min-height: 44px;
+//     font-size: 14px;
+//     font-weight: 600;
+//     text-transform: none;
+//     letter-spacing: 0;
+
+//     &::part(indicator) {
+//       height: 2px;
+//     }
+
+//     &::part(indicator-background) {
+//       background: #00723c;
+//     }
+//   }
+// }
+
+// .auth {
+//   width: 100%;
+//   height: 100%;
+//   min-height: 0;
+//   display: flex;
+//   flex-direction: column;
+//   overflow: hidden;
+// }
+
+// .auth-segment-view {
+//   flex: 1;
+//   min-height: 0;
+//   height: 100%;
+//   overflow: hidden;
+// }
+
+// .auth-segment-content {
+//   height: 100%;
+//   min-height: 0;
+//   overflow-y: auto;
+//   overflow-x: hidden;
+//   -webkit-overflow-scrolling: touch;
+//   overscroll-behavior-y: contain;
+// }
+
+// /* Login */
+// .login {
+//   min-height: 100%;
+//   height: auto;
+// }
+
+// /* Signup */
+// .signup {
+//   min-height: 100%;
+//   height: auto;
+// }
+
+
+
+// /* =========================================
+//    SURFACE DUO - RESPONSIVE EXPERIENCE
+// ========================================= */
+
+// :host {
+//   --duo-transition: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+// }
+
+// /* Smooth transitions */
+// .auth,
+// .login,
+// .signup,
+// .auth-heading,
+// .social-icon,
+// .tvc-card,
+// .auth-back,
+// .tool-header,
+// .custom-segment {
+//   transition:
+//     padding var(--duo-transition),
+//     margin var(--duo-transition),
+//     gap var(--duo-transition),
+//     max-width var(--duo-transition),
+//     grid-template-columns var(--duo-transition);
+// }
+
+// .login,
+// .signup {
+//   width: 100%;
+//   box-sizing: border-box;
+//   min-width: 0;
+// }
+
+// .login form,
+// .signup form,
+// .login ion-list,
+// .signup ion-list {
+//   width: 100%;
+//   min-width: 0;
+//   box-sizing: border-box;
+// }
+
+// .login ion-item,
+// .signup ion-item {
+//   width: 100%;
+//   box-sizing: border-box;
+// }
+
+// .login ion-input,
+// .login ion-select,
+// .login ion-textarea,
+// .signup ion-input,
+// .signup ion-select,
+// .signup ion-textarea {
+//   width: 100% !important;
+//   max-width: 100% !important;
+//   box-sizing: border-box;
+// }
+
+// /* =========================================
+//    FULL WIDTH HEADER
+// ========================================= */
+
+// ion-header {
+//   width: 100%;
+// }
+
+// ion-header ion-toolbar {
+//   width: 100%;
+//   --padding-start: 0;
+//   --padding-end: 0;
+// }
+
+// .tool-header {
+//   width: 100%;
+//   max-width: none;
+//   box-sizing: border-box;
+//   // padding: 20px 20px 0 !important;
+//   padding: 40px 0 0 !important;
+
+//   picture {
+//     display: block;
+//     width: 100%;
+//   }
+
+//   img {
+//     display: block;
+//     width: clamp(145px, 35vw, 210px) !important;
+//     max-width: 100%;
+//     max-height: 65px;
+//     height: auto;
+//     margin: 0 auto;
+//     object-fit: contain;
+//   }
+// }
+
+// .custom-segment {
+//   display: flex;
+//   width: 100%;
+//   max-width: none;
+//   margin: 18px 0 0 !important;
+//   box-sizing: border-box;
+
+//   ion-segment-button {
+//     flex: 1;
+//     min-width: 0;
+//   }
+// }
+
+// /* =========================================
+//    SURFACE DUO / LARGE VIEWPORT
+// ========================================= */
+
+// @media screen and (min-width: 700px) and (min-height: 550px) {
+
+//   ion-header ion-toolbar {
+//     --min-height: 145px;
+//   }
+
+//   .tool-header {
+//     // padding: 18px clamp(28px, 4vw, 60px) 0 !important;
+//     img {
+//       width: clamp(210px, 22vw, 290px) !important;
+//       max-height: 85px;
+//     }
+//   }
+
+//   .custom-segment {
+//     width: 100%;
+//     max-width: none;
+//     margin-top: 18px !important;
+//   }
+
+//   .auth {
+//     width: 100%;
+//     min-height: 100%;
+//     overflow: visible;
+//   }
+
+//   ion-segment-view {
+//     width: 100%;
+//     min-height: 100%;
+//   }
+
+//   .auth-segment-content {
+//     width: 100%;
+//     padding: 25px clamp(28px, 5vw, 75px) 40px;
+//     box-sizing: border-box;
+//   }
+
+//   /* =====================================
+//      LOGIN
+//   ===================================== */
+
+//   .login {
+//     display: grid;
+
+//     grid-template-columns:
+//       minmax(0, 0.9fr)
+//       minmax(0, 1.1fr);
+
+//     grid-template-areas:
+//       "heading form"
+//       "social form"
+//       "back form";
+
+//     align-content: center;
+//     align-items: center;
+
+//     column-gap: clamp(35px, 5vw, 85px);
+//     row-gap: 22px;
+
+//     width: 100%;
+//     max-width: 1200px;
+//     min-height: 100%;
+
+//     margin: 0 auto;
+//     padding: 35px 15px;
+//     box-sizing: border-box;
+//   }
+
+//   .login > .auth-heading {
+//     grid-area: heading;
+//     align-self: end;
+//     margin: 0;
+//     padding: 0;
+
+//     .auth-title {
+//       font-size: clamp(32px, 3.5vw, 44px);
+//       line-height: 1.2;
+//     }
+
+//     .auth-subtitle {
+//       max-width: 420px;
+//       font-size: 14px;
+//     }
+//   }
+
+//   .login > form {
+//     grid-area: form;
+//     width: 100%;
+//     max-width: 540px;
+//     justify-self: stretch;
+//     min-width: 0;
+
+//     ion-list {
+//       width: 100%;
+//     }
+
+//     ion-item {
+//       width: 100%;
+//       --min-height: 58px;
+//     }
+
+//     .text-center {
+//       margin-top: 24px !important;
+//     }
+
+//     .main-btn {
+//       width: 100%;
+//       // min-height: 52px;
+//       font-size: 15px;
+//       margin: 20px 0 !important;
+//     }
+//   }
+
+//   .login > .social-icon {
+//     grid-area: social;
+//     width: 100%;
+//     justify-content: flex-start;
+//     flex-wrap: wrap;
+//     gap: 12px;
+//     padding-top: 18px;
+
+//     a {
+//       width: 46px;
+//       height: 46px;
+//     }
+//   }
+
+//   .login > .auth-back {
+//     grid-area: back;
+//     justify-self: start;
+//     margin: 0;
+//   }
+
+//   /* Forgot Password: single column */
+
+//   .login:not(:has(> .social-icon)) {
+//     grid-template-columns: minmax(0, 1fr);
+//     grid-template-areas:
+//       "heading"
+//       "form";
+
+//     // max-width: 700px;
+//     align-content: center;
+//     row-gap: 25px;
+//   }
+
+//   .login:not(:has(> .social-icon)) > .auth-heading {
+//     width: 100%;
+//   }
+
+//   .login:not(:has(> .social-icon)) > form {
+//     width: 100%;
+//     max-width: 100%;
+//   }
+
+//   /* =====================================
+//      SIGNUP
+//   ===================================== */
+
+//   .signup {
+//     display: grid;
+
+//     grid-template-columns:
+//       minmax(0, 0.85fr)
+//       minmax(0, 1.15fr);
+
+//     grid-template-areas:
+//       "heading form"
+//       "back form";
+
+//     align-content: start;
+//     align-items: start;
+
+//     column-gap: clamp(35px, 5vw, 80px);
+//     row-gap: 25px;
+
+//     width: 100%;
+//     max-width: 1250px;
+//     min-height: 100%;
+
+//     margin: 0 auto;
+//     padding: 30px 15px;
+//     box-sizing: border-box;
+//   }
+
+//   .signup > .auth-heading {
+//     grid-area: heading;
+//     position: sticky;
+//     top: 20px;
+//     margin: 0;
+//     padding: 0;
+
+//     .auth-title {
+//       font-size: clamp(32px, 3.3vw, 42px);
+//     }
+
+//     .auth-subtitle {
+//       max-width: 420px;
+//       font-size: 14px;
+//     }
+//   }
+
+//   .signup > form {
+//     grid-area: form;
+//     width: 100%;
+//     max-width: 680px;
+//     justify-self: stretch;
+//     min-width: 0;
+
+//     ion-list {
+//       width: 100%;
+//     }
+
+//     ion-item {
+//       width: 100%;
+//       --min-height: 56px;
+//     }
+
+//     .tvc-card {
+//       width: 100%;
+//       margin-top: 14px;
+//       box-sizing: border-box;
+//     }
+//   }
+
+//   .signup > .auth-back {
+//     grid-area: back;
+//     justify-self: start;
+//     margin: 0;
+//   }
+
+//   /* =====================================
+//      FORM DETAILS
+//   ===================================== */
+
+//   .login ion-input,
+//   .signup ion-input {
+//     font-size: 15px;
+//   }
+
+//   .forget-link {
+//     font-size: 14px;
+//   }
+
+//   .auth-back {
+//     .back-icon {
+//       width: 36px;
+//       height: 36px;
+//     }
+
+//     .back-text {
+//       font-size: 14px;
+//     }
+//   }
+// }
+
+// /* =========================================
+//    EXTRA WIDE SCREENS
+// ========================================= */
+
+// @media screen and (min-width: 1100px) {
+
+//   .login,
+//   .signup {
+//     column-gap: 95px;
+//   }
+
+//   .login > form {
+//     // max-width: 560px;
+//   }
+
+//   .signup > form {
+//     // max-width: 700px;
+//   }
+// }
+
+// /* =========================================
+//    COMPACT LANDSCAPE
+// ========================================= */
+
+// @media screen and (min-width: 700px) and (max-height: 549px) {
+
+//   ion-header ion-toolbar {
+//     --min-height: 100px;
+//   }
+
+//   .tool-header {
+
+//     img {
+//       width: 130px !important;
+//       max-height: 38px;
+//     }
+//   }
+
+//   .custom-segment {
+//     margin-top: 5px !important;
+
+//     ion-segment-button {
+//       min-height: 35px;
+//     }
+//   }
+
+//   .auth-segment-content {
+//     padding-top: 12px;
+//     padding-bottom: 20px;
+//   }
+
+//   .login,
+//   .signup {
+//     align-content: start;
+//     padding-top: 15px;
+//   }
+// }
+
+
+// @media (max-width: 568px){
+//   .tool-header {
+//     padding: 20px 0 0 !important;
+//   }
+// }
+// /* =========================================
+//    ACCESSIBILITY
+// ========================================= */
+
+// @media (prefers-reduced-motion: reduce) {
+//   .auth,
+//   .login,
+//   .signup,
+//   .auth-heading,
+//   .social-icon,
+//   .tvc-card,
+//   .auth-back,
+//   .tool-header,
+//   .custom-segment,
+//   .social-icon a {
+//     transition: none !important;
+//     animation: none !important;
+//   }
+// }
+
+
+
+// /* =========================================
+//    SURFACE DUO - SMOOTH TRANSITIONS
+// ========================================= */
+
+// :host {
+//   --duo-easing: cubic-bezier(0.22, 1, 0.36, 1);
+//   --duo-duration: 450ms;
+// }
+
+// /* Prevent sudden layout changes */
+// .auth,
+// ion-segment-view,
+// .auth-segment-content {
+//   width: 100%;
+//   box-sizing: border-box;
+// }
+
+// .auth-segment-content {
+//   opacity: 1;
+//   transform: none;
+//   transition:
+//     padding 450ms var(--duo-easing);
+// }
+
+// /* Keep content stable */
+// .login,
+// .signup {
+//   opacity: 1;
+//   transform: none;
+
+//   transition:
+//     grid-template-columns 450ms var(--duo-easing),
+//     column-gap 450ms var(--duo-easing),
+//     padding 450ms var(--duo-easing),
+//     max-width 450ms var(--duo-easing);
+// }
+
+// /* Smooth resizing of form elements */
+// .login form,
+// .signup form,
+// .auth-heading,
+// .social-icon,
+// .tvc-card,
+// .auth-back {
+//   transition:
+//     width 350ms var(--duo-easing),
+//     max-width 350ms var(--duo-easing),
+//     margin 350ms var(--duo-easing),
+//     padding 350ms var(--duo-easing);
+// }
+
+// /* No entrance animations on viewport changes */
+// @media screen and (min-width: 700px) {
+//   .login,
+//   .signup {
+//     animation: none !important;
+//   }
+
+//   .login > *,
+//   .signup > * {
+//     animation: none !important;
+//   }
+// }
+
+// /* Avoid flickering during resizing */
+// ion-header,
+// ion-toolbar,
+// .tool-header,
+// .custom-segment {
+//   transition:
+//     min-height 400ms var(--duo-easing),
+//     padding 400ms var(--duo-easing);
+// }
+
+// /* Keep all controls visible */
+// ion-item,
+// ion-input,
+// ion-button,
+// ion-select,
+// ion-checkbox {
+//   opacity: 1 !important;
+//   visibility: visible !important;
+// }
+
+// /* Respect accessibility settings */
+// @media (prefers-reduced-motion: reduce) {
+//   *,
+//   *::before,
+//   *::after {
+//     scroll-behavior: auto !important;
+//     transition-duration: 0.01ms !important;
+//     animation-duration: 0.01ms !important;
+//   }
+// }
+
+
+
+
+
+// /* =========================================
+//    SURFACE DUO - FINAL RESPONSIVE OVERRIDES
+// ========================================= */
+
+// @media screen and (min-width: 700px) and (min-height: 550px) {
+
+//   /* ===============================
+//      HEADER & LOGO
+//   =============================== */
+
+//   ion-header {
+//     width: 100%;
+
+//     ion-toolbar {
+//       --min-height: auto;
+//       min-height: 0;
+//       padding: 0 !important;
+//     }
+//   }
+
+//   .tool-header {
+
+//     img {
+//       width: clamp(250px, 28vw, 360px) !important;
+//       max-width: 100%;
+//       max-height: 100px;
+//       height: auto;
+//       object-fit: contain;
+//     }
+//   }
+
+//   /* ===============================
+//      LOGIN / SIGNUP TABS
+//   =============================== */
+
+//   .custom-segment {
+//     width: 100%;
+//     height: 75px;
+//     min-height: 75px;
+//     margin: 20px 0 0 !important;
+
+//     ion-segment-button {
+//       height: 75px;
+//       min-height: 75px;
+//       font-size: 20px;
+//       font-weight: 700;
+//       --padding-top: 0;
+//       --padding-bottom: 0;
+
+//       &::part(indicator) {
+//         height: 3px;
+//       }
+//     }
+//   }
+
+//   /* ===============================
+//      FULL WIDTH INPUTS
+//   =============================== */
+
+//   .login,
+//   .signup {
+//     width: 100%;
+//     min-width: 0;
+
+//     form {
+//       width: 100%;
+//       max-width: none;
+//       min-width: 0;
+//       box-sizing: border-box;
+//     }
+
+//     ion-list {
+//       width: 100%;
+//       max-width: 100%;
+//       box-sizing: border-box;
+//     }
+
+//     ion-item {
+//       display: flex;
+//       width: 100%;
+//       max-width: 100%;
+//       min-width: 0;
+//       box-sizing: border-box;
+//     }
+
+//     ion-input,
+//     ion-select,
+//     ion-textarea {
+//       display: block;
+//       width: 100% !important;
+//       max-width: 100% !important;
+//       min-width: 0;
+//       box-sizing: border-box;
+//     }
+//   }
+
+//   .login > form,
+//   .signup > form {
+//     justify-self: stretch;
+//   }
+
+//   /* ===============================
+//      CONTENT SPACING
+//   =============================== */
+
+//   .auth-segment-content {
+//     padding-top: 18px;
+//     padding-bottom: 25px;
+//   }
+
+//   .login {
+//     padding-top: 20px;
+//     padding-bottom: 25px;
+//   }
+
+//   .signup {
+//     padding-top: 20px;
+//     padding-bottom: 25px;
+//   }
+// }
+
+
+// /* =========================================
+//    SURFACE DUO - FOLDED / SMALL SCREEN
+//    FULL WIDTH FORM CONTROLS
+// ========================================= */
+
+// @media screen and (max-width: 699px) {
+
+//   .auth,
+//   .auth-segment-view,
+//   ion-segment-view,
+//   .auth-segment-content {
+//     width: 100% !important;
+//     max-width: 100% !important;
+//     box-sizing: border-box;
+//   }
+
+//   .login,
+//   .signup {
+//     display: block;
+//     width: 100% !important;
+//     max-width: 100% !important;
+//     min-width: 0;
+//     box-sizing: border-box;
+
+//     form {
+//       display: block;
+//       width: 100% !important;
+//       max-width: 100% !important;
+//       min-width: 0;
+//       margin-left: 0;
+//       margin-right: 0;
+//       box-sizing: border-box;
+//     }
+
+//     ion-list {
+//       display: block;
+//       width: 100% !important;
+//       max-width: 100% !important;
+//       min-width: 0;
+//       box-sizing: border-box;
+//     }
+
+//     ion-item {
+//       display: flex;
+//       width: 100% !important;
+//       max-width: 100% !important;
+//       min-width: 0;
+//       box-sizing: border-box;
+//     }
+
+//     ion-input,
+//     ion-select,
+//     ion-textarea {
+//       display: block;
+//       flex: 1 1 0;
+//       width: 100% !important;
+//       max-width: 100% !important;
+//       min-width: 0;
+//       box-sizing: border-box;
+//     }
+//   }
+
+//   .auth-segment-content {
+//     padding-left: 16px;
+//     padding-right: 16px;
+//   }
+// }
+
+// /* =========================================
+//    FIX: FULL WIDTH FORM (SURFACE DUO)
+// ========================================= */
+
+// @media screen and (min-width: 700px) and (min-height: 550px) {
+
+//   .signup > form,
+//   .login > form {
+//     max-width: none !important;   // شيل الحد الأقصى
+//     width: 100% !important;
+//     justify-self: stretch;
+//   }
+
+//   /* الـ grid نفسه يتمدد */
+//   .signup,
+//   .login {
+//     max-width: 100%;
+//     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+//   }
+
+//   /* خلي الـ list والـ item من غير padding جانبي */
+//   .signup ion-list,
+//   .login ion-list {
+//     padding: 0 !important;
+//     background: transparent;
+//   }
+
+//   .signup ion-item,
+//   .login ion-item {
+//     --padding-start: 0;
+//     --padding-end: 0;
+//     --inner-padding-end: 0;
+//     --inner-padding-start: 0;
+//     --background: transparent;
+//     width: 100%;
+//   }
+
+//   /* الـ input ياخد العرض كامل */
+//   .signup ion-input,
+//   .login ion-input {
+//     width: 100% !important;
+//     min-width: 0;
+//     flex: 1 1 100%;
+//   }
+
+//   /* الزرار كمان */
+//   .signup .main-btn,
+//   .login .main-btn {
+//     width: 100% !important;
+//     display: block;
+//     margin: 0 !important;
+//   }
+// }
+
+
+// /* =========================================
+//    FINAL FIX: FULL WIDTH INPUTS (ALL STATES)
+//    No media query on purpose
+// ========================================= */
+
+// .login form,
+// .signup form {
+//   display: block;
+//   width: 100% !important;
+//   max-width: none !important;
+//   min-width: 0;
+//   margin-inline: 0;
+//   box-sizing: border-box;
+// }
+
+// .login ion-list,
+// .signup ion-list {
+//   display: block;
+//   width: 100% !important;
+//   max-width: 100% !important;
+//   padding: 0 !important;
+//   background: transparent;
+//   box-sizing: border-box;
+// }
+
+// .login ion-item,
+// .signup ion-item {
+//   --padding-start: 0;
+//   --padding-end: 0;
+//   --inner-padding-start: 0;
+//   --inner-padding-end: 0;
+//   --background: transparent;
+
+//   display: flex;
+//   width: 100% !important;
+//   max-width: 100% !important;
+//   min-width: 0;
+//   box-sizing: border-box;
+
+//   &::part(native) {
+//     width: 100%;
+//     padding-inline: 0;
+//   }
+// }
+
+// .login ion-input,
+// .signup ion-input {
+//   display: block;
+//   flex: 1 1 100%;
+//   width: 100% !important;
+//   max-width: 100% !important;
+//   min-width: 0;
+//   box-sizing: border-box;
+// }
+
+// .login .main-btn,
+// .signup .main-btn,
+// .login ion-button,
+// .signup ion-button {
+//   display: block;
+//   width: 100% !important;
+// }
+
+// /* الـ container نفسه ياخد العرض كله في الـ landscape الصغير */
+// @media screen and (min-width: 700px) and (max-height: 549px) {
+//   .login,
+//   .signup {
+//     display: block;
+//     width: 100%;
+//     max-width: 100%;
+//     padding-inline: 16px;
+//   }
+
+//   .auth-segment-content {
+//     padding-inline: 20px;
+//   }
+// }
+
+
+
 $main-color: #0e7d3f;
 $second-color: #017943;
 
+/* =========================================
+   TOKENS
+========================================= */
 
-ion-header ion-toolbar{
-  padding: 0 !important;
+:host {
+  --duo-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --duo-pad: 28px; // padding inside each Duo screen
 }
+
+/* =========================================
+   HEADER / LOGO / SEGMENT (mobile base)
+========================================= */
+
+ion-header {
+  width: 100%;
+
+  ion-toolbar {
+    width: 100%;
+    padding: 0 !important;
+    --padding-start: 0;
+    --padding-end: 0;
+  }
+}
+
+.tool-header {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 40px 0 0 !important;
+
+  picture {
+    display: block;
+    width: 100%;
+  }
+
+  img {
+    display: block;
+    width: clamp(145px, 35vw, 210px) !important;
+    max-width: 100%;
+    max-height: 65px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+}
+
+.custom-segment {
+  --background: transparent;
+
+  display: flex;
+  width: 100%;
+  max-width: none;
+  margin: 18px 0 0 !important;
+  box-sizing: border-box;
+
+  ion-segment-button {
+    --background: transparent;
+    --background-checked: transparent;
+    --color: #777777;
+    --color-checked: #00723c;
+    --indicator-color: #00723c;
+    --indicator-height: 3px;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+
+    &::part(indicator) {
+      height: 2px;
+    }
+
+    &::part(indicator-background) {
+      background: #00723c;
+    }
+  }
+}
+
+/* =========================================
+   LAYOUT SHELL
+========================================= */
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.auth-segment-view,
+ion-segment-view {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-segment-view {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.auth-segment-content {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding-inline: 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.login,
+.signup {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  height: auto;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   FORM CONTROLS - FULL WIDTH (ALL STATES)
+========================================= */
+
+.login form,
+.signup form {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin-inline: 0;
+  box-sizing: border-box;
+}
+
+.login ion-list,
+.signup ion-list {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.login ion-item,
+.signup ion-item {
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-start: 0;
+  --inner-padding-end: 0;
+  --background: transparent;
+
+  display: flex;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+
+  &::part(native) {
+    width: 100%;
+    padding-inline: 0;
+  }
+}
+
+.login ion-input,
+.login ion-select,
+.login ion-textarea,
+.signup ion-input,
+.signup ion-select,
+.signup ion-textarea {
+  display: block;
+  flex: 1 1 100%;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.login .main-btn,
+.signup .main-btn,
+.login ion-button,
+.signup ion-button {
+  display: block;
+  width: 100% !important;
+}
+
+/* =========================================
+   AUTH HEADING
+========================================= */
 
 .auth-heading {
   position: relative;
+  margin: 16px 0;
   text-align: left;
-  margin: 8px 0 12px;
-  padding: 0 20px;
 
   .auth-eyebrow {
     display: inline-flex;
@@ -63,6 +1568,18 @@ ion-header ion-toolbar{
   }
 }
 
+/* =========================================
+   SMALL PIECES
+========================================= */
+
+h6 {
+  font-size: 14px;
+}
+
+.text-danger {
+  font-size: 12px;
+}
+
 .forget-link {
   width: fit-content !important;
   color: var(--auth-muted);
@@ -73,14 +1590,6 @@ ion-header ion-toolbar{
   &:active {
     color: $main-color;
   }
-}
-
-h6 {
-  font-size: 14px;
-}
-
-.text-danger {
-  font-size: 12px;
 }
 
 .social-icon {
@@ -98,16 +1607,12 @@ h6 {
     width: 44px;
     height: 44px;
     flex-shrink: 0;
-
     border: 1px solid rgba(14, 125, 63, 0.12);
     border-radius: 14px;
-
     background: rgba(14, 125, 63, 0.09);
     color: $main-color;
-
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
-
     transition: transform 0.15s ease, background 0.15s ease,
       border-color 0.15s ease;
 
@@ -137,6 +1642,49 @@ h6 {
     }
   }
 }
+
+.auth-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: fit-content;
+  margin: 25px auto 5px;
+  padding: 7px 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  .back-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(14, 125, 63, 0.12);
+    color: $main-color;
+
+    i {
+      font-size: 12px;
+    }
+  }
+
+  .back-text {
+    color: var(--auth-text);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  &:active {
+    opacity: 0.65;
+    transform: scale(0.97);
+  }
+}
+
+/* =========================================
+   TVC CARD
+========================================= */
 
 .tvc-card {
   overflow: hidden;
@@ -275,6 +1823,7 @@ h6 {
         line-height: 1.8;
 
         &::before {
+          content: "";
           position: absolute;
           top: 9px;
           right: 0;
@@ -282,7 +1831,6 @@ h6 {
           height: 5px;
           border-radius: 50%;
           background: $main-color;
-          content: "";
         }
 
         &:last-child {
@@ -318,109 +1866,347 @@ h6 {
   }
 }
 
-.auth-back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
+/* =========================================
+   TRANSITIONS (single place)
+========================================= */
 
-  width: fit-content;
-  margin: 25px auto 5px;
-  padding: 7px 14px;
-
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-
-  .back-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-
-    background: rgba(14, 125, 63, 0.12);
-    color: $main-color;
-
-    i {
-      font-size: 12px;
-    }
-  }
-
-  .back-text {
-    color: var(--auth-text);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-  }
-
-  &:active {
-    opacity: 0.65;
-    transform: scale(0.97);
-  }
+.auth-segment-content,
+.login,
+.signup,
+.auth-heading,
+.social-icon,
+.tvc-card,
+.auth-back,
+.login form,
+.signup form {
+  transition:
+    padding 350ms var(--duo-easing),
+    margin 350ms var(--duo-easing),
+    max-width 350ms var(--duo-easing),
+    column-gap 350ms var(--duo-easing);
 }
 
+ion-header,
+ion-toolbar,
+.tool-header,
 .custom-segment {
-  --background: transparent;
+  transition:
+    min-height 400ms var(--duo-easing),
+    padding 400ms var(--duo-easing);
+}
 
-  ion-segment-button {
-    --background: transparent;
-    --background-checked: transparent;
-    --color: #777777;
-    --color-checked: #00723c;
-    --indicator-color: #00723c;
-    --indicator-height: 3px;
+/* =========================================
+   SMALL PHONES
+========================================= */
 
-    min-height: 44px;
+@media (max-width: 568px) {
+  .tool-header {
+    padding: 20px 0 0 !important;
+  }
+}
+
+/* =========================================
+   COMPACT LANDSCAPE (wide but short)
+   stacked layout, smaller header
+========================================= */
+
+@media screen and (min-width: 700px) and (max-height: 549px) {
+  ion-header ion-toolbar {
+    --min-height: 100px;
+  }
+
+  .tool-header img {
+    width: 130px !important;
+    max-height: 38px;
+  }
+
+  .custom-segment {
+    margin-top: 5px !important;
+
+    ion-segment-button {
+      min-height: 35px;
+    }
+  }
+
+  .auth-segment-content {
+    padding: 12px 20px 20px;
+  }
+
+  .login,
+  .signup {
+    padding: 15px 16px 0;
+  }
+}
+
+/* =========================================
+   LARGE VIEWPORT
+   Two EQUAL columns with a wide centre gap,
+   so a fold/hinge in the middle never cuts content
+========================================= */
+
+@media screen and (min-width: 700px) and (min-height: 550px) {
+  ion-header ion-toolbar {
+    --min-height: auto;
+    min-height: 0;
+  }
+
+  .tool-header img {
+    width: clamp(250px, 28vw, 360px) !important;
+    max-height: 100px;
+  }
+
+  .custom-segment {
+    height: 75px;
+    min-height: 75px;
+    margin: 20px 0 0 !important;
+
+    ion-segment-button {
+      --padding-top: 0;
+      --padding-bottom: 0;
+      height: 75px;
+      min-height: 75px;
+      font-size: 20px;
+      font-weight: 700;
+
+      &::part(indicator) {
+        height: 3px;
+      }
+    }
+  }
+
+  .auth {
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  ion-segment-view {
+    min-height: 100%;
+  }
+
+  .auth-segment-content {
+    padding: 18px clamp(28px, 5vw, 75px) 25px;
+  }
+
+  .login,
+  .signup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(60px, 6vw, 95px);
+    row-gap: 22px;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 20px 15px 25px;
+  }
+
+  .auth-heading {
+    margin: 0;
+    padding: 0;
+
+    .auth-subtitle {
+      max-width: 420px;
+      font-size: 14px;
+    }
+  }
+
+  .login input,
+  .login ion-input,
+  .signup ion-input {
+    font-size: 15px;
+  }
+
+  .forget-link {
     font-size: 14px;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0;
+  }
 
-    &::part(indicator) {
-      height: 2px;
+  .auth-back {
+    margin: 0;
+
+    .back-icon {
+      width: 36px;
+      height: 36px;
     }
 
-    &::part(indicator-background) {
-      background: #00723c;
+    .back-text {
+      font-size: 14px;
+    }
+  }
+
+  /* ---------- LOGIN ---------- */
+
+  .login {
+    grid-template-areas:
+      "heading form"
+      "social  form"
+      "back    form";
+    align-content: center;
+    align-items: center;
+    max-width: 1200px;
+    padding-top: 20px;
+
+    > .auth-heading {
+      grid-area: heading;
+      align-self: end;
+
+      .auth-title {
+        font-size: clamp(32px, 3.5vw, 44px);
+      }
+    }
+
+    > form {
+      grid-area: form;
+      justify-self: stretch;
+
+      ion-item {
+        --min-height: 58px;
+      }
+
+      .text-center {
+        margin-top: 24px !important;
+      }
+
+      .main-btn {
+        margin: 20px 0 !important;
+        font-size: 15px;
+      }
+    }
+
+    > .social-icon {
+      grid-area: social;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+
+      a {
+        width: 46px;
+        height: 46px;
+      }
+    }
+
+    > .auth-back {
+      grid-area: back;
+      justify-self: start;
+    }
+  }
+
+  /* Forgot password: single column on regular large screens */
+  .login:not(:has(> .social-icon)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "heading"
+      "form";
+    row-gap: 25px;
+  }
+
+  /* ---------- SIGNUP ---------- */
+
+  .signup {
+    grid-template-areas:
+      "heading form"
+      "back    form";
+    align-content: start;
+    align-items: start;
+    row-gap: 25px;
+
+    > .auth-heading {
+      grid-area: heading;
+      position: sticky;
+      top: 20px;
+
+      .auth-title {
+        font-size: clamp(32px, 3.3vw, 42px);
+      }
+    }
+
+    > form {
+      grid-area: form;
+      justify-self: stretch;
+
+      ion-item {
+        --min-height: 56px;
+      }
+
+      .main-btn {
+        margin: 0 !important;
+      }
+
+      .tvc-card {
+        width: 100%;
+        margin-top: 14px;
+        box-sizing: border-box;
+      }
+    }
+
+    > .auth-back {
+      grid-area: back;
+      justify-self: start;
     }
   }
 }
 
-.auth {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+/* =========================================
+   SURFACE DUO - SPANNED (two screens)
+   Each column == one physical screen.
+   Gap == hinge width. Nothing crosses the fold.
+========================================= */
+
+@media (horizontal-viewport-segments: 2) {
+  .auth-segment-content {
+    padding-inline: 0;
+  }
+
+  /* Logo centred inside the LEFT screen only */
+  .tool-header picture {
+    width: env(viewport-segment-width 0 0);
+  }
+
+  .login,
+  .signup,
+  .login:not(:has(> .social-icon)) {
+    --hinge: calc(
+      env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px)
+    );
+
+    display: grid;
+    grid-template-columns:
+      env(viewport-segment-width 0 0)
+      env(viewport-segment-width 1 0);
+    column-gap: var(--hinge);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  /* Forgot password also uses both screens */
+  .login:not(:has(> .social-icon)) {
+    grid-template-areas: "heading form";
+  }
+
+  /* Padding lives INSIDE each screen */
+  .login > .auth-heading,
+  .login > .social-icon,
+  .login > .auth-back,
+  .login > form,
+  .signup > .auth-heading,
+  .signup > .auth-back,
+  .signup > form {
+    padding-inline: var(--duo-pad);
+    box-sizing: border-box;
+  }
 }
 
-.auth-segment-view {
-  flex: 1;
-  min-height: 0;
-  height: 100%;
-  overflow: hidden;
-}
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
-.auth-segment-content {
-  height: 100%;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-}
-
-/* Login */
-.login {
-  min-height: 100%;
-  height: auto;
-}
-
-/* Signup */
-.signup {
-  min-height: 100%;
-  height: auto;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation: none !important;
+  }
 }
