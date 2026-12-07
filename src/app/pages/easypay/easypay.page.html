@@ -23,7 +23,7 @@
   </ion-refresher>
 
   @if(types().length && tradeIn().length){
-  <div class="easypay">
+  <div class="easypay container-fluid">
     <!-- Tabs -->
     <div class="tabs-select">
       <ion-select
@@ -39,7 +39,7 @@
 
     <!-- TRADE IN SECTION -->
     @if(tab === 'tradein'){
-    <div class="trade-in p-4">
+    <div class="trade-in">
       <!-- Intro -->
       @for(item of tradeIn() ; track $index){ @if($index === 0){
       <div class="fs-3 text-center fw-bold" [innerHTML]="item.title"></div>
@@ -71,87 +71,100 @@
         </ion-row>
       </ion-grid>
 
-      <!-- New Device -->
-      <ion-list class="rounded-4 pt-0 pb-0">
-        <ion-item lines="none" class="rounded-4 border border-1">
-          <ion-select
-            label="New Device"
-            label-placement="floating"
-            [(ngModel)]="selectedNewDevice"
-          >
-            @for(o of newDevices(); track $index){
-            <ion-select-option [value]="o.amount">
-              {{ o.title }}
-            </ion-select-option>
-            } @empty {
-            <ion-select-option selected disabled
-              >No Products Available</ion-select-option
-            >
-            }
-          </ion-select>
-        </ion-item>
-      </ion-list>
+      <div class="row g-3 align-items-center mt-3">
+        <div class="col-md-3">
+          <!-- New Device -->
+          <ion-list class="rounded-4 pt-0 pb-0">
+            <ion-item lines="none" class="rounded-4 border border-1">
+              <ion-select
+                label="New Device"
+                label-placement="floating"
+                [(ngModel)]="selectedNewDevice"
+              >
+                @for(o of newDevices(); track $index){
+                <ion-select-option [value]="o.amount">
+                  {{ o.title }}
+                </ion-select-option>
+                } @empty {
+                <ion-select-option selected disabled
+                  >No Products Available</ion-select-option
+                >
+                }
+              </ion-select>
+            </ion-item>
+          </ion-list>
+        </div>
 
-      <h3 class="text-center symbol">-</h3>
+        <div class="col-md-1">
+           <h3 class="text-center symbol">-</h3>
+        </div>
 
-      <!-- Old Device -->
-      <ion-list class="rounded-4 pt-0 pb-0">
-        <ion-item lines="none" class="rounded-4 border border-1">
-          <ion-select
-            label="Current Device"
-            label-placement="floating"
-            [(ngModel)]="selectedOldDevice"
-          >
-            @for(o of oldDevices() ; track $index){
-            <ion-select-option [value]="o.amount">
-              {{ o.title }}
-            </ion-select-option>
-            } @empty {
-            <ion-select-option selected disabled
-              >No Products Available</ion-select-option
-            >
-            }
-          </ion-select>
-        </ion-item>
-      </ion-list>
+         <div class="col-md-3">
+          <!-- Old Device -->
+          <ion-list class="rounded-4 pt-0 pb-0">
+            <ion-item lines="none" class="rounded-4 border border-1">
+              <ion-select
+                label="Current Device"
+                label-placement="floating"
+                [(ngModel)]="selectedOldDevice"
+              >
+                @for(o of oldDevices() ; track $index){
+                <ion-select-option [value]="o.amount">
+                  {{ o.title }}
+                </ion-select-option>
+                } @empty {
+                <ion-select-option selected disabled
+                  >No Products Available</ion-select-option
+                >
+                }
+              </ion-select>
+            </ion-item>
+          </ion-list>
+        </div>
 
-      <h3 class="text-center symbol">=</h3>
+        <div class="col-md-1">
+          <h3 class="text-center symbol">=</h3>
+        </div>
 
-      <h3 class="text-center fw-bold amount-calc symbol rounded-4 py-2">
-        {{ resultAmount | number }} EGP
-      </h3>
+        <div class="col-md-4">
+          <h3 class="text-center fw-bold amount-calc symbol rounded-4 py-2">
+            {{ resultAmount | number }} EGP
+          </h3>
+        </div>
+      </div>
+
 
       <!-- Details Section -->
       @for (item of tradeIn(); track $index) {
-      <div class="terms-list mt-5">
-        @if($index !== 0){
-        <div
-          class="mb-4 fw-bold term-title"
-          [innerHTML]="item.title | safeHtml"
-        ></div>
-        } @if($index !== 0 && $index !== 1){
-        <div
-          class="term-desc"
-          [innerHTML]="getLogos(item.description) | safeHtml"
-        ></div>
-        } @if($index === 1){
-        <div class="rules-section text-center">
-          <div class="row g-4">
-            @for (rule of rules; track $index) {
-            <div class="col-12">
-              <div class="rule d-flex flex-column align-items-center gap-3">
-                <img
-                  loading="lazy"
-                  [src]="'assets/images/easypay-images/trade-in/' + rule.icon"
-                />
-                <span class="flex-grow-1">{{ rule.text }}</span>
+        <div class="terms-list mt-5">
+          @if($index !== 0){
+            <div
+              class="mb-4 fw-bold term-title"
+              [innerHTML]="item.title | safeHtml"
+            ></div>
+          } @if($index !== 0 && $index !== 1){
+            <div
+              class="term-desc"
+              [innerHTML]="getLogos(item.description) | safeHtml"
+            ></div>
+          } @if($index === 1){
+            <div class="rules-section text-center">
+              <div class="row g-4">
+                @for (rule of rules; track $index) {
+                <div class="col-md-6 col-12">
+                  <div class="rule d-flex flex-column align-items-center gap-3">
+                    <img
+                      loading="lazy"
+                      [src]="'assets/images/easypay-images/trade-in/' + rule.icon"
+                    />
+                    <span class="flex-grow-1">{{ rule.text }}</span>
+                  </div>
+                </div>
+                }
               </div>
             </div>
-            }
-          </div>
+          }
         </div>
-        }
-      </div>
       }
     </div>
     }

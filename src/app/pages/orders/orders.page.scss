@@ -7,17 +7,6 @@ $danger-color: #d63838;
 }
 
 /* ========================================
-   HEADER
-   ======================================== */
-
-.orders-title {
-  font-size: 17px;
-  font-weight: 750;
-  text-align: center;
-  padding-inline-end: 48px;
-}
-
-/* ========================================
    PAGE LAYOUT
    ======================================== */
 
@@ -1029,5 +1018,36 @@ ion-header {
     --icon-font-size: 22px;
     --padding-start: 0;
     --padding-end: 0;
+  }
+}
+
+.container-fluid {
+  width: 100%;
+  margin-inline: auto;
+
+  padding-inline: 12px;
+
+  @media (min-width: 576px) {
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    padding-inline: 48px;
+  }
+
+  @media (min-width: 992px) {
+    padding-inline: 48px;
+  }
+
+  @media (min-width: 1200px) {
+    padding-inline: 48px;
+  }
+
+  @media (min-width: 1400px) {
+    padding-inline: 48px;
+  }
+
+  @media (min-width: 1600px) {
+    padding-inline: 64px;
   }
 }

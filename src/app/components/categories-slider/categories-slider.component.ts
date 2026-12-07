@@ -45,4 +45,15 @@ export class CategoriesSliderComponent {
   private refreshCategories(): void {
     this._CategoriesService.catBanners();
   }
+
+  categoriesSwiperBreakpoints = {
+    0: {
+      slidesPerView: 2,
+      spaceBetween: 8,
+    },
+    800: {
+      slidesPerView: 4,
+      spaceBetween: 12,
+    },
+  };
 }

@@ -1,30 +1,92 @@
+.container-fluid {
+  width: 100%;
+  margin-inline: auto;
+
+  padding-inline: 12px;
+
+  @media (min-width: 576px) {
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 992px) {
+    padding-inline: 32px;
+  }
+
+  @media (min-width: 1200px) {
+    padding-inline: 48px;
+  }
+
+  @media (min-width: 1400px) {
+    padding-inline: 48px;
+  }
+
+  @media (min-width: 1600px) {
+    padding-inline: 64px;
+  }
+}
+
 /* =========================================
-   TVC BANNER
+   TVC BANNER - RESPONSIVE
 ========================================= */
+
 .tvs-image {
+  position: relative;
+  display: block;
+  width: calc(100% - 24px);
+  margin: 16px 12px !important;
+
   overflow: hidden;
   border-radius: 14px;
 
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
   .tvs {
     display: block;
-    object-fit: cover;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: inherit;
   }
 
   span {
     position: absolute;
     top: 50%;
-    right: 30px;
+    right: clamp(12px, 5vw, 30px);
+
     transform: translateY(-50%);
 
-    font-size: 18px;
+    font-size: clamp(12px, 1.6vw, 18px);
     font-weight: 700;
     letter-spacing: 0.3px;
 
     color: #fff;
+    white-space: nowrap;
     text-shadow: 0 1px 5px rgb(0 0 0 / 35%);
+
+    pointer-events: none;
   }
 }
 
+/* =========================================
+   SURFACE DUO - OPEN
+========================================= */
+
+@media screen and (min-width: 800px) {
+  .tvs-image {
+    border-radius: 16px;
+
+    span {
+      right: 35px;
+      font-size: 20px;
+    }
+  }
+}
 /* =========================================
   HEADER
 ========================================= */
