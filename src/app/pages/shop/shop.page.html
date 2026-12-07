@@ -76,19 +76,12 @@
       @for (cat of categories(); track cat.seo_slug) {
       <div class="category-item" [routerLink]="'/categories/' + cat.seo_slug">
         <div class="category-image">
-          @if (cat.picture) {
           <img
             loading="lazy"
-            [src]="cat.picture"
+            [src]="cat.picture || 'assets/images/anim-logo.gif'"
             [alt]="cat.picture_alt || cat.name"
+            [class.bg-dark]="!cat.picture"
           />
-          } @else {
-          <img
-            loading="lazy"
-            src="assets/images/anim-logo.gif"
-            alt="Tradeline Stores"
-          />
-          }
         </div>
 
         <div class="category-content">

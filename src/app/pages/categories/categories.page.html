@@ -40,18 +40,12 @@
           [routerLink]="'/sub-categories/' + subCat.seo_slug"
         >
           <div class="subcategory-image">
-            @if(subCat.picture){
-            <img
-              [src]="subCat.picture"
-              [alt]="subCat.picture_alt || subCat.seo_slug"
-            />
-            } @else {
             <img
               loading="lazy"
-              src="assets/images/anim-logo.gif"
-              alt="Tradeline Stores"
+              [src]="subCat.picture || 'assets/images/anim-logo.gif'"
+              [alt]="subCat.picture_alt || subCat.seo_slug || 'Tradeline Stores'"
+              [class.bg-dark]="!subCat.picture"
             />
-            }
           </div>
 
           <div class="subcategory-content">
