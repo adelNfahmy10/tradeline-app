@@ -5197,6 +5197,86 @@ html.ion-palette-dark {
   }
 }
 
+html.ion-palette-dark {
+  .more-details ion-accordion {
+    background: #1c1c1e;
+    color: #f5f5f5;
+    border: 1px solid #333438;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+
+    ion-item[slot="header"] {
+      --background: #1c1c1e;
+      --color: #f5f5f5;
+      --border-color: #333438;
+      --background-hover: #29292c;
+      --background-activated: #29292c;
+      --ripple-color: rgba(255, 255, 255, 0.1);
+
+      ion-icon {
+        color: #a1a1aa;
+      }
+    }
+
+    .ion-accordion-toggle-icon {
+      color: #a1a1aa;
+    }
+
+    ion-item[slot="content"] {
+      --background: #242426;
+      --color: #e4e4e7;
+      --border-color: #333438;
+    }
+
+    .accordion-content {
+      background: #242426;
+      color: #e4e4e7;
+    }
+  }
+}
+
+html:not(.ion-palette-dark) {
+  .more-details ion-accordion {
+    background: #ffffff;
+    color: #1f2937;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+
+    ion-item[slot="header"] {
+      --background: #ffffff;
+      --color: #1f2937;
+      --border-color: #e5e7eb;
+      --background-hover: #f8fafc;
+      --background-activated: #f1f5f9;
+      --ripple-color: rgba(0, 0, 0, 0.08);
+
+      margin: 0;
+
+      ion-icon {
+        color: #64748b;
+      }
+    }
+
+    .ion-accordion-toggle-icon {
+      color: #64748b;
+    }
+
+    ion-item[slot="content"] {
+      --background: #ffffff;
+      --color: #374151;
+      --border-color: #e5e7eb;
+    }
+
+    .accordion-content {
+      background: #ffffff;
+      color: #374151;
+    }
+  }
+}
+
 html.ion-palette-dark,
 html.ion-palette-dark body,
 html.ion-palette-dark ion-app,
