@@ -114,15 +114,17 @@ export class CartPage implements OnInit {
       next: (res) => {
         this.cartItems.set([]);
         this.cartItems.set(res?.cartproduct || []);
-        console.log(this.cartItems());
         this.getShipping();
 
         this.totalAmount.set(
           this.cartItems().reduce(
-            (sum, item) => sum + item.product.price * item.quantity,
+            (sum, item) => sum + item.total * item.quantity,
             0
           ) + this.shippingValue()
         );
+
+        console.log(this.cartItems());
+        console.log(this.totalAmount());
 
         this.count.set(res?.total_quantity || 0);
         // this.subTotal.set(res?.total / 1.14);
@@ -145,7 +147,7 @@ export class CartPage implements OnInit {
           this.shippingValue.set(res.shipping_value || 0);
           this.totalAmount.set(
             this.cartItems().reduce(
-              (sum, item) => sum + item.product.price * item.quantity,
+              (sum, item) => sum + item.total * item.quantity,
               0
             ) + this.shippingValue()
           );

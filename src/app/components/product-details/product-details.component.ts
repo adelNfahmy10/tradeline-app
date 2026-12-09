@@ -94,29 +94,60 @@ export class ProductDetailsComponent implements OnInit {
   /* ================================================
     1) Fetch product
   ================================================ */
+  /* ================================================
+   1) Fetch product
+================================================ */
   getProductDetails(): void {
     this._ActivatedRoute.paramMap.subscribe({
       next: (params) => {
         this.productSlug = params.get('id');
+
         if (this.productSlug) {
           this._ProductService.getProductByName(this.productSlug).subscribe({
             next: (res) => {
               this.productDetails = res;
-              this.productVariants = res?.productproperties;
-              this.productId = this.productDetails.id;
-              console.log(this.productDetails);
+              this.productVariants = res?.productproperties || [];
+              this.productId = res.id;
 
-              this.getCart();
+              console.log('Product Details:', res);
+
               this.getAllFavoites();
 
-              // اختار أول variant
-              this.selectVariant(this?.productVariants[0]);
+              // Products With Variants
+              if (this.productVariants.length > 0) {
+                this.selectVariant(this.productVariants[0]);
 
-              // حضر الـ capacities
-              this.prepareCapacities();
+                this.prepareCapacities();
+                this.filterColorsByCapacity();
+              }
 
-              // حضّر الألوان الخاصة بالـ capacity الحالية
-              this.filterColorsByCapacity();
+              // Products Without Variants
+              else {
+                this.selectedVariant = null;
+                this.selectedCapacity = null;
+                this.selectedColor = null;
+
+                this.capacities = [];
+                this.availableColors = [];
+
+                this.selectedScreenSize = null;
+
+                this.sliderImages = [
+                  res.picture1,
+                  res.picture2,
+                  res.picture3,
+                  res.picture4,
+                  res.picture5,
+                ].filter((img: string | null) => !!img);
+
+                this.displayedPrice = res.price;
+
+                this.out_of_stock =
+                  res.availability?.toLowerCase() === 'out of stock' ||
+                  Number(res.quantity) <= 0;
+
+                this.getCart();
+              }
             },
           });
         }
@@ -127,32 +158,33 @@ export class ProductDetailsComponent implements OnInit {
   /* ================================================
     2) Select Variant
   ================================================ */
+
   selectVariant(variant: any) {
+    if (!variant) return;
+
     this.selectedVariant = variant;
 
-    this.selectedCapacity = variant?.capacity;
-    this.selectedColor = variant?.color;
+    this.selectedCapacity = variant?.capacity ?? null;
+    this.selectedColor = variant?.color ?? null;
 
-    // الصور
     this.sliderImages = [
       variant?.color?.picture,
+      variant?.color?.picture1,
       variant?.color?.picture2,
       variant?.color?.picture3,
       variant?.color?.picture4,
       variant?.color?.picture5,
-    ].filter((img) => !!img);
+    ].filter((img: string | null) => !!img);
 
-    // السعر
-    this.displayedPrice = variant?.price;
+    this.displayedPrice = variant?.price ?? this.productDetails?.price;
 
-    // المقاس
-    this.selectedScreenSize = variant?.screen_size?.name;
+    this.selectedScreenSize = variant?.screen_size?.name ?? null;
 
-    // المخزون
     this.out_of_stock = !variant?.in_stock;
 
-    // ألوان متاحة حسب السعة
-    this.filterColorsByCapacity();
+    if (variant?.capacity) {
+      this.filterColorsByCapacity();
+    }
   }
 
   /* ================================================
@@ -166,7 +198,7 @@ export class ProductDetailsComponent implements OnInit {
         map.set(variant?.capacity?.id, {
           ...variant?.capacity,
           out_of_stock: !this.productVariants.some(
-            (v) => v.capacity?.id === variant?.capacity?.id && v.in_stock,
+            (v) => v.capacity?.id === variant?.capacity?.id && v.in_stock
           ),
         });
       }
@@ -228,53 +260,103 @@ export class ProductDetailsComponent implements OnInit {
     this._CartService.getCart().subscribe({
       next: (res) => {
         this.cartProducts = res?.cartproduct || [];
-        this.checkProductInCart = this.cartProducts.some(
-          (item: any) =>
-            item?.product_property?.id === this.selectedVariant?.id,
-        );
+
+        this.checkProductInCart = this.cartProducts.some((item: any) => {
+          // Product with variants
+          if (this.selectedVariant?.id) {
+            return item?.product_property?.id === this.selectedVariant.id;
+          }
+
+          // Product without variants
+          const cartProductId = item?.product?.id ?? item?.product;
+
+          return (
+            Number(cartProductId) === Number(this.productId) &&
+            !item?.product_property
+          );
+        });
+      },
+      error: (err) => {
+        console.error('Get Cart Error:', err);
       },
     });
   }
+  // addToCart(): void {
+  //   if (!this.selectedVariant || this.out_of_stock) return;
+  //   const body: any = {
+  //     product: this.productId,
+  //     product_property: this.selectedVariant?.id,
+  //     quantity: 1,
+  //     insurance: null,
+  //     branded_page_product: null,
+  //   };
+
+  //   body.cart = localStorage.getItem('userCartId')
+  //     ? 2
+  //     : this._CartService.currentCartId();
+
+  //   if (localStorage.getItem(`userCartId`)) {
+  //     this._CartService.addProductToCart(body).subscribe({
+  //       next: (res) => {
+  //         this._ToastrService.success('Product added to cart');
+  //         this._CartService.getCartCount();
+  //         this.getCart();
+  //         console.log(res);
+  //       },
+  //       error: (err) => {
+  //         this._ToastrService.error(err.error?.detail);
+  //       },
+  //     });
+  //   } else {
+  //     body.cart = this._CartService.currentCartId();
+  //     this._CartService.addProductToCart(body).subscribe({
+  //       next: (res) => {
+  //         // this._ToastrService.success('Product added to cart')
+  //         this._CartService.getCartCount();
+  //         this.getCart();
+  //       },
+  //       error: (err) => {
+  //         // this._ToastrService.error(err.error?.detail)
+  //       },
+  //     });
+  //   }
+  // }
 
   addToCart(): void {
-    if (!this.selectedVariant || this.out_of_stock) return;
+    if (this.out_of_stock || !this.displayedPrice) return;
+
+    const userCartId = localStorage.getItem('userCartId');
+
     const body: any = {
       product: this.productId,
-      product_property: this.selectedVariant?.id,
+      product_property: this.selectedVariant?.id ?? null,
       quantity: 1,
       insurance: null,
       branded_page_product: null,
+      cart: userCartId ? 2 : this._CartService.currentCartId(),
     };
 
-    body.cart = localStorage.getItem('userCartId')
-      ? 2
-      : this._CartService.currentCartId();
+    console.log('Add To Cart Payload:', body);
 
-    if (localStorage.getItem(`userCartId`)) {
-      this._CartService.addProductToCart(body).subscribe({
-        next: (res) => {
+    this._CartService.addProductToCart(body).subscribe({
+      next: (res) => {
+        if (userCartId) {
           this._ToastrService.success('Product added to cart');
-          this._CartService.getCartCount();
-          this.getCart();
-          console.log(res);
-        },
-        error: (err) => {
-          this._ToastrService.error(err.error?.detail);
-        },
-      });
-    } else {
-      body.cart = this._CartService.currentCartId();
-      this._CartService.addProductToCart(body).subscribe({
-        next: (res) => {
-          // this._ToastrService.success('Product added to cart')
-          this._CartService.getCartCount();
-          this.getCart();
-        },
-        error: (err) => {
-          // this._ToastrService.error(err.error?.detail)
-        },
-      });
-    }
+        }
+
+        this._CartService.getCartCount();
+        this.getCart();
+
+        console.log('Added To Cart:', res);
+      },
+      error: (err) => {
+        console.error('Add To Cart Error:', err);
+
+        this._ToastrService.error(
+          err?.error?.detail || 'Unable to add product to cart'
+        );
+      },
+    });
   }
 
   /* ================================================
@@ -293,7 +375,7 @@ export class ProductDetailsComponent implements OnInit {
   isFavorite(): boolean {
     return (
       this.allFavorites?.some(
-        (favorite: any) => favorite?.id === this.productId,
+        (favorite: any) => favorite?.id === this.productId
       ) ?? false
     );
   }
@@ -302,7 +384,7 @@ export class ProductDetailsComponent implements OnInit {
     if (!this.productId) return;
 
     const favorite = this.allFavorites?.find(
-      (item: any) => item?.id === this.productId,
+      (item: any) => item?.id === this.productId
     );
 
     if (favorite) {
@@ -310,21 +392,21 @@ export class ProductDetailsComponent implements OnInit {
       this._FavoriteService.deleteFavorites(favorite.id).subscribe({
         next: () => {
           this.allFavorites = this.allFavorites.filter(
-            (item: any) => item.id !== favorite.id,
+            (item: any) => item.id !== favorite.id
           );
 
           // Update global count
           this._FavoriteService.removeFavoriteFromState(favorite.id);
 
           this._ToastrService.success(
-            'Product removed from favorites successfully',
+            'Product removed from favorites successfully'
           );
         },
-        error: ()=>{
+        error: () => {
           this._ToastrService.error(
             'Unable to remove this product from your favorites. Please try again.'
           );
-        }
+        },
       });
     } else {
       // Add
@@ -336,14 +418,14 @@ export class ProductDetailsComponent implements OnInit {
           this._FavoriteService.addFavoriteToState(this.productDetails);
 
           this._ToastrService.success(
-            'Product added to favorites successfully',
+            'Product added to favorites successfully'
           );
         },
-        error: ()=>{
+        error: () => {
           this._ToastrService.error(
             'Unable to add this product to your favorites. Please try again.'
           );
-        }
+        },
       });
     }
   }
@@ -356,7 +438,7 @@ export class ProductDetailsComponent implements OnInit {
         text: `Check out ${this.productDetails?.name || 'this product'}`,
         url: productUrl,
         dialogTitle: 'Share Product',
-      }),
+      })
     ).subscribe({
       next: (res) => {},
       error: (err) => {},

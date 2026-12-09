@@ -328,7 +328,7 @@ export class CheckoutPage implements OnInit {
         this.subTotal.set(res?.total / 1.14);
         this.totalAmount.set(
           this.cartItems().reduce(
-            (sum, item) => sum + item.product.price * item.quantity,
+            (sum, item) => sum + item.total * item.quantity,
             0
           ) + this.shippingValue()
         );
@@ -350,7 +350,7 @@ export class CheckoutPage implements OnInit {
           this.shippingValue.set(res.shipping_value || 0);
           this.totalAmount.set(
             this.cartItems().reduce(
-              (sum, item) => sum + item.product.price * item.quantity,
+              (sum, item) => sum + item.total * item.quantity,
               0
             ) + this.shippingValue()
           );
