@@ -1,8 +1,7 @@
-
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
     </ion-buttons>
 
     <ion-title class="text-center fw-bold me-5">
@@ -25,29 +24,28 @@
   </ion-refresher>
 
   <section class="products-page container-fluid">
-
     <!-- Size Selector -->
     @if (subCategory?.sub_category_size?.length) {
-      <div class="size-section mb-4">
-        <div class="section-heading mb-3">
-          <h3>Available Sizes</h3>
-          <span>Select your preferred size</span>
-        </div>
-
-        <div class="size-list d-flex flex-wrap align-items-center gap-2">
-          @for (size of subCategory?.sub_category_size; track size.id) {
-            <button
-              type="button"
-              class="size-option"
-              [class.active]="selectedSizeId === size.id"
-              [attr.aria-pressed]="selectedSizeId === size.id"
-              (click)="getSubCatBySize(size.id)"
-            >
-              {{ size.name }}
-            </button>
-          }
-        </div>
+    <div class="size-section mb-4">
+      <div class="section-heading mb-3">
+        <h3>Available Sizes</h3>
+        <span>Select your preferred size</span>
       </div>
+
+      <div class="size-list d-flex flex-wrap align-items-center gap-2">
+        @for (size of subCategory?.sub_category_size; track size.id) {
+        <button
+          type="button"
+          class="size-option"
+          [class.active]="selectedSizeId === size.id"
+          [attr.aria-pressed]="selectedSizeId === size.id"
+          (click)="getSubCatBySize(size.id)"
+        >
+          {{ size.name }}
+        </button>
+        }
+      </div>
+    </div>
     }
 
     <!-- Products -->
@@ -58,56 +56,53 @@
       </div>
 
       @if (isAutoNavigating) {
-        <div class="redirect-message">
-          <ion-spinner name="crescent"></ion-spinner>
-          <p>Loading...</p>
-        </div>
+      <div class="redirect-message">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Loading...</p>
+      </div>
       } @else {
-        <div class="row g-3">
-          @for (subCat of subCategoryProducts; track subCat.seo_slug) {
-            <div class="col-12">
-              <article
-                class="product-card d-flex align-items-center"
-                [routerLink]="'/product/' + subCat.seo_slug"
-              >
-                <!-- Product Image -->
-                <div class="product-image flex-shrink-0">
-                  <img
-                    loading="lazy"
-                    [src]="subCat.picture1 || 'assets/images/anim-logo.gif'"
-                    [alt]="subCat.picture1_alt || subCat.name"
-                    [class.bg-dark]="!subCat.picture1"
-                  />
-                </div>
-
-                <!-- Product Info -->
-                <div class="product-info flex-grow-1">
-                  <h4 class="product-name">
-                    {{ subCat.name }}
-                  </h4>
-
-                  <div class="product-price">
-                    <span>{{ subCat.price | number }}</span>
-                    <small>EGP</small>
-                  </div>
-                </div>
-
-                <!-- Arrow -->
-                <i class="fa-solid fa-chevron-right product-arrow"></i>
-              </article>
+      <div class="row g-3">
+        @for (subCat of subCategoryProducts; track subCat.seo_slug) {
+        <div class="col-12">
+          <article
+            class="product-card d-flex align-items-center"
+            [routerLink]="'/product/' + subCat.seo_slug"
+          >
+            <!-- Product Image -->
+            <div class="product-image flex-shrink-0">
+              <img
+                loading="lazy"
+                [src]="subCat.picture1 || 'assets/images/anim-logo.gif'"
+                [alt]="subCat.picture1_alt || subCat.name"
+                [class.bg-dark]="!subCat.picture1"
+              />
             </div>
-          } @empty {
-            <div class="col-12">
-              <div class="redirect-message mt-1">
-                <ion-spinner name="crescent"></ion-spinner>
-                <p>Loading...</p>
+
+            <!-- Product Info -->
+            <div class="product-info flex-grow-1">
+              <h4 class="product-name">{{ subCat.name }}</h4>
+
+              <div class="product-price">
+                <span>{{ subCat.price | number }}</span>
+                <small>EGP</small>
               </div>
             </div>
-          }
+
+            <!-- Arrow -->
+            <i class="fa-solid fa-chevron-right product-arrow"></i>
+          </article>
         </div>
+        } @empty {
+        <div class="col-12">
+          <div class="redirect-message mt-1">
+            <ion-spinner name="crescent"></ion-spinner>
+            <p>Loading...</p>
+          </div>
+        </div>
+        }
+      </div>
       }
     </div>
-
   </section>
 </ion-content>
 

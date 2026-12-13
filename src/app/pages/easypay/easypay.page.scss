@@ -1,33 +1,56 @@
 ion-select {
-  --placeholder-color: #00723c; /* لون placeholder */
-  --highlight-color: transparent; /* منع ظهور الخط الأخضر عند الاختيار */
-  --background: #1b1b1b !important; /* إذا في خلفية */
-  --border-width: 0; /* إزالة أي حدود */
+  --placeholder-color: #00723c;
+  --highlight-color: transparent;
+  --background: #1b1b1b !important;
+  --border-width: 0;
+  --color: #f1f1f1;
+
+  background: #1b1b1b !important;
   box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.16);
   width: fit-content;
 
   &::part(text) {
     padding-right: 80px;
+    color: #00723c;
+    font-weight: bold;
+  }
+
+  &::part(label) {
+    color: #888;
+    font-size: 14px;
+  }
+
+  &::part(icon) {
+    color: #00723c;
+    opacity: 1;
   }
 }
 
-ion-select::part(text) {
-  color: #00723c;
-  font-weight: bold;
-}
-ion-select::part(label) {
-  color: #888;
-  font-size: 14px;
-}
-
-ion-select::part(icon) {
-  color: #00723c;
-  opacity: 1;
-}
-
 ion-item {
-  --background: none !important;
+  --background: #1b1b1b !important;
+  --ion-item-background: #1b1b1b !important;
+  --color: #f1f1f1 !important;
+
+  background: #1b1b1b !important;
   border: 1px solid var(--border-color) !important;
+}
+
+/* iOS Specific Fix */
+body.ios.ion-palette-dark {
+  ion-item {
+    --background: #1b1b1b !important;
+    --ion-item-background: #1b1b1b !important;
+
+    &::part(native) {
+      background: #1b1b1b !important;
+      background-color: #1b1b1b !important;
+    }
+  }
+
+  ion-select {
+    --background: #1b1b1b !important;
+    background: #1b1b1b !important;
+  }
 }
 
 ion-select-option {
@@ -37,7 +60,6 @@ ion-select-option {
 ion-backdrop {
   display: none !important;
 }
-
 .tadeInDesc {
   font-size: 14px;
   text-align: justify;
@@ -68,7 +90,6 @@ ion-backdrop {
   }
 }
 
-
 /* =========================================
    HEADER
    ========================================= */
@@ -97,8 +118,6 @@ ion-header {
   }
 }
 
-
-
 /* =========================================
    TRADE IN TERMS & RULES
 ========================================= */
@@ -116,7 +135,7 @@ ion-header {
     line-height: 1.6;
 
     &::before {
-      content: '';
+      content: "";
       position: absolute;
       inset-inline-start: 0;
       top: 4px;
@@ -176,9 +195,7 @@ ion-header {
     background: var(--ion-card-background, var(--ion-background-color));
     color: var(--ion-text-color);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-    transition:
-      transform 0.25s ease,
-      border-color 0.25s ease,
+    transition: transform 0.25s ease, border-color 0.25s ease,
       box-shadow 0.25s ease;
 
     img {
@@ -276,7 +293,7 @@ ion-header {
   .rules-section .rule:hover {
     transform: translateY(-4px);
     border-color: #00723c;
-    box-shadow: 0 8px 22px rgba(0, 114, 60, 0.10);
+    box-shadow: 0 8px 22px rgba(0, 114, 60, 0.1);
   }
 }
 
@@ -289,7 +306,6 @@ ion-header {
     transition: none !important;
   }
 }
-
 
 .container-fluid {
   width: 100%;

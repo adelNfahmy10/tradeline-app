@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
     </ion-buttons>
 
     <ion-title class="text-center me-5 fw-bold">Easy Pay</ion-title>
@@ -96,10 +96,10 @@
         </div>
 
         <div class="col-md-1">
-           <h3 class="text-center symbol">-</h3>
+          <h3 class="text-center symbol">-</h3>
         </div>
 
-         <div class="col-md-3">
+        <div class="col-md-3">
           <!-- Old Device -->
           <ion-list class="rounded-4 pt-0 pb-0">
             <ion-item lines="none" class="rounded-4 border border-1">
@@ -133,38 +133,37 @@
         </div>
       </div>
 
-
       <!-- Details Section -->
       @for (item of tradeIn(); track $index) {
-        <div class="terms-list mt-5">
-          @if($index !== 0){
-            <div
-              class="mb-4 fw-bold term-title"
-              [innerHTML]="item.title | safeHtml"
-            ></div>
-          } @if($index !== 0 && $index !== 1){
-            <div
-              class="term-desc"
-              [innerHTML]="getLogos(item.description) | safeHtml"
-            ></div>
-          } @if($index === 1){
-            <div class="rules-section text-center">
-              <div class="row g-4">
-                @for (rule of rules; track $index) {
-                <div class="col-md-6 col-12">
-                  <div class="rule d-flex flex-column align-items-center gap-3">
-                    <img
-                      loading="lazy"
-                      [src]="'assets/images/easypay-images/trade-in/' + rule.icon"
-                    />
-                    <span class="flex-grow-1">{{ rule.text }}</span>
-                  </div>
-                </div>
-                }
+      <div class="terms-list mt-5">
+        @if($index !== 0){
+        <div
+          class="mb-4 fw-bold term-title"
+          [innerHTML]="item.title | safeHtml"
+        ></div>
+        } @if($index !== 0 && $index !== 1){
+        <div
+          class="term-desc"
+          [innerHTML]="getLogos(item.description) | safeHtml"
+        ></div>
+        } @if($index === 1){
+        <div class="rules-section text-center">
+          <div class="row g-4">
+            @for (rule of rules; track $index) {
+            <div class="col-md-6 col-12">
+              <div class="rule d-flex flex-column align-items-center gap-3">
+                <img
+                  loading="lazy"
+                  [src]="'assets/images/easypay-images/trade-in/' + rule.icon"
+                />
+                <span class="flex-grow-1">{{ rule.text }}</span>
               </div>
             </div>
-          }
+            }
+          </div>
         </div>
+        }
+      </div>
       }
     </div>
     }
