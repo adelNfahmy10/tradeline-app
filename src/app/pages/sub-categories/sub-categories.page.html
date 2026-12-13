@@ -28,8 +28,8 @@
     @if (subCategory?.sub_category_size?.length) {
     <div class="size-section mb-4">
       <div class="section-heading mb-3">
-        <h3>Available Sizes</h3>
-        <span>Select your preferred size</span>
+        <h3>Available Models</h3>
+        <span>Select your preferred model</span>
       </div>
 
       <div class="size-list d-flex flex-wrap align-items-center gap-2">
@@ -72,8 +72,8 @@
             <div class="product-image flex-shrink-0">
               <img
                 loading="lazy"
-                [src]="subCat.picture1 || 'assets/images/anim-logo.gif'"
-                [alt]="subCat.picture1_alt || subCat.name"
+                [src]="subCat.picture1 || subCat.picture2 || 'assets/images/anim-logo.gif'"
+                [alt]="subCat.picture1_alt || subCat.picture2_alt || subCat.name"
                 [class.bg-dark]="!subCat.picture1"
               />
             </div>
