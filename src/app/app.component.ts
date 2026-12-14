@@ -38,6 +38,8 @@ import {
   informationCircleOutline,
   logOutOutline,
   trashOutline,
+  repeatOutline,
+  swapHorizontalOutline,
 } from 'ionicons/icons';
 
 import { NgxSpinnerComponent } from 'ngx-spinner';
@@ -124,9 +126,9 @@ export class AppComponent implements OnInit, AfterViewInit {
       icon: 'person-outline',
     },
     {
-      title: 'Easy Pay',
+      title: 'Trade in',
       url: '/easypay',
-      icon: 'card-outline',
+      icon: 'swap-horizontal-outline',
     },
     {
       title: 'My Orders',
@@ -166,6 +168,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       'information-circle-outline': informationCircleOutline,
       'log-out-outline': logOutOutline,
       'trash-outline': trashOutline,
+      'swap-horizontal-outline': swapHorizontalOutline,
     });
 
     // Update favorites whenever authentication changes.

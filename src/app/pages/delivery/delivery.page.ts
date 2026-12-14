@@ -53,6 +53,7 @@ export class DeliveryPage implements OnInit {
     this._DeliveryService.shippingPgae().subscribe({
       next: (res) => {
         this.deliveryData = res;
+        console.log(res);
       },
     });
   }
