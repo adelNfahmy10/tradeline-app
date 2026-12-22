@@ -227,7 +227,16 @@ export class SubCategoriesPage implements OnInit {
 
           this.subCategoryProducts = results;
 
-          if (results.length === 1) {
+          console.log(this.subCategoryProducts);
+
+          // Auto Navigation Only If:
+          // 1. There is only one product.
+          // 2. There are no multiple sizes.
+
+          const hasMultipleSizes =
+            (this.subCategory?.sub_category_size?.length || 0) > 1;
+
+          if (results.length === 1 && !hasMultipleSizes) {
             const product = results[0];
 
             this.isAutoNavigating = true;
