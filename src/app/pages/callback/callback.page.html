@@ -9,7 +9,6 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <!-- Pull To Refresh -->
   <ion-refresher
     slot="fixed"
     class="tradeline-refresher"
@@ -18,125 +17,182 @@
     <ion-refresher-content
       pullingIcon="chevron-down-outline"
       refreshingSpinner="crescent"
-    >
-    </ion-refresher-content>
+    ></ion-refresher-content>
   </ion-refresher>
 
   <div class="callback container-fluid">
     <form [formGroup]="callbackForm" (ngSubmit)="submitCallbackForm()">
-      <div class="d-flex flex-column gap-3">
-        <h3>Fill in the below to request a call back</h3>
-
-        <div class="description shadow-sm rounded-4">
-          <textarea
-            class="form-control rounded-4"
-            formControlName="description"
-            name="description"
-            id="description"
-            placeholder="Describe your technical issue"
-            rows="5"
-          ></textarea>
+      <div class="callback-form">
+        <!-- Header -->
+        <div class="section-heading">
+          <span class="dashed"></span>
+          <h1>Request a Callback</h1>
         </div>
 
-        <div class="name shadow-sm rounded-4">
-          <input
-            class="form-control rounded-4 py-3 px-3"
-            formControlName="name"
-            type="text"
-            name="name"
-            id="name"
-            placeholder="Full Name"
-          />
-        </div>
+        <div class="form-content">
+          <!-- Technical Issue -->
+          <div class="form-field">
+            <label for="description">Technical Issue</label>
 
-        <div class="phone shadow-sm rounded-4">
-          <input
-            class="form-control rounded-4 py-3 px-3"
-            formControlName="phone"
-            type="tel"
-            name="phone"
-            id="phone"
-            placeholder="Phone Number"
-          />
-        </div>
+            <textarea
+              class="form-control"
+              [class.is-invalid]="f['description'].invalid && f['description'].touched"
+              formControlName="description"
+              id="description"
+              placeholder="Describe your technical issue..."
+              rows="4"
+            ></textarea>
 
-        <div class="email shadow-sm rounded-4">
-          <input
-            class="form-control rounded-4 py-3 px-3"
-            formControlName="email"
-            type="email"
-            name="email"
-            id="email"
-            placeholder="Email Address"
-          />
-        </div>
+            @if (getValidationMessage('description')) {
+            <small class="validation-message">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ getValidationMessage('description') }}
+            </small>
+            }
+          </div>
 
-        <div class="serial shadow-sm rounded-4">
-          <input
-            class="form-control rounded-4 py-3 px-3"
-            formControlName="serial"
-            type="text"
-            name="serial"
-            id="serial"
-            placeholder="Serial Number"
-          />
-        </div>
+          <!-- Personal Information -->
+          <div class="form-section">
+            <div class="form-section-heading">
+              <i class="fa-regular fa-user"></i>
+              <span>Personal Information</span>
+            </div>
 
-        <div class="details shadow-sm rounded-4">
-          <textarea
-            class="form-control rounded-4"
-            formControlName="details"
-            name="details"
-            id="details"
-            placeholder="Device Details"
-            rows="5"
-          ></textarea>
-        </div>
+            <div class="form-field">
+              <label for="name">Full Name</label>
 
-        <div class="submit">
-          <button
-            class="btn main-btn w-100 rounded-4 py-2"
-            [disabled]="callbackForm.invalid"
-          >
-            Book Now!
-          </button>
+              <input
+                class="form-control"
+                [class.is-invalid]="f['name'].invalid && f['name'].touched"
+                formControlName="name"
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+              />
+
+              @if (getValidationMessage('name')) {
+              <small class="validation-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                {{ getValidationMessage('name') }}
+              </small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Phone Number</label>
+
+              <input
+                class="form-control"
+                [class.is-invalid]="f['phone_number'].invalid && f['phone_number'].touched"
+                formControlName="phone_number"
+                type="tel"
+                id="phone_number"
+                placeholder="Enter your phone number"
+                autocomplete="tel"
+              />
+
+              @if (getValidationMessage('phone_number')) {
+              <small class="validation-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                {{ getValidationMessage('phone_number') }}
+              </small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email Address</label>
+
+              <input
+                class="form-control"
+                [class.is-invalid]="f['email'].invalid && f['email'].touched"
+                formControlName="email"
+                type="email"
+                id="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+              />
+
+              @if (getValidationMessage('email')) {
+              <small class="validation-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                {{ getValidationMessage('email') }}
+              </small>
+              }
+            </div>
+          </div>
+
+          <!-- Device Information -->
+          <div class="form-section">
+            <div class="form-section-heading">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span>Device Information</span>
+            </div>
+
+            <div class="form-field">
+              <label for="serial">Serial Number</label>
+
+              <input
+                class="form-control"
+                [class.is-invalid]="f['serial_number'].invalid && f['serial_number'].touched"
+                formControlName="serial_number"
+                type="text"
+                id="serial_number"
+                placeholder="Enter your device serial number"
+              />
+
+              @if (getValidationMessage('serial_number')) {
+              <small class="validation-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                {{ getValidationMessage('serial_number') }}
+              </small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="details">Device Details</label>
+
+              <textarea
+                class="form-control"
+                [class.is-invalid]="f['device_details'].invalid && f['device_details'].touched"
+                formControlName="device_details"
+                id="device_details"
+                placeholder="Enter your device model and any relevant details..."
+                rows="4"
+              ></textarea>
+
+              @if (getValidationMessage('device_details')) {
+              <small class="validation-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                {{ getValidationMessage('device_details') }}
+              </small>
+              }
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="submit">
+            <button
+              type="submit"
+              class="btn main-btn w-100"
+              [disabled]="callbackForm.invalid || isSubmitting"
+            >
+              @if (isSubmitting) {
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              <span>Submitting Request...</span>
+              } @else {
+              <span>Submit Callback Request</span>
+              <i class="fa-solid fa-arrow-right"></i>
+              }
+            </button>
+
+            <div class="submit-note">
+              <i class="fa-solid fa-shield-halved"></i>
+              Your information will be kept confidential.
+            </div>
+          </div>
         </div>
       </div>
-      <!-- <ion-list lines="none">
-        <ion-item class="shadow-sm mb-3 rounded-4">
-          <ion-textarea formControlName="description" placeholder="Describe your technical issue" rows="5">
-          </ion-textarea>
-        </ion-item>
-
-        <ion-item class="shadow-sm mb-3 rounded-4">
-          <ion-input formControlName="name" placeholder="Full Name">
-          </ion-input>
-        </ion-item>
-
-        <ion-item class="shadow-sm mb-3 rounded-4">
-          <ion-input formControlName="phone" placeholder="Phone Number" type="tel">
-          </ion-input>
-        </ion-item>
-
-        <ion-item class="shadow-sm mb-3 rounded-4">
-          <ion-input formControlName="email" placeholder="Email Address" type="email">
-          </ion-input>
-        </ion-item>
-
-        <ion-item class="shadow-sm mb-3 rounded-4">
-          <ion-input formControlName="serial" placeholder="Serial Number">
-          </ion-input>
-        </ion-item>
-
-        <ion-item class="shadow-sm mb-3 rounded-4">
-          <ion-textarea formControlName="details" placeholder="Device Details" rows="5">
-          </ion-textarea>
-        </ion-item>
-
-        <button class="btn btn-success w-100 rounded-4 py-2 mt-3" [disabled]="callbackForm.invalid">
-          Book Now!
-        </button>
-      </ion-list> -->
     </form>
   </div>
 </ion-content>

@@ -1,76 +1,316 @@
 $main-color: #0e7d3f;
 $second-color: #006437;
 
-input, textarea{
-  box-shadow: 0 5px 5px #cccccc5d;
-  border: 1px solid transparent;
-  &:focus{
-    border: 1px solid $main-color;
-    box-shadow: 0 5px 5px #0e7d3e2c;
-  }
-  &::placeholder{
-    color: #9a9a9a;
-    font-size: 14px;
-  }
-}
-
-
-
+$surface: var(--ion-card-background, #ffffff);
+$text-color: var(--ion-text-color, #202520);
+$muted-color: var(--products-muted, #858d87);
+$border-color: var(--ion-border-color, #e9eee9);
 
 /* =========================================
-   HEADER
+   CALLBACK PAGE
    ========================================= */
 
-ion-header {
-  ion-toolbar {
-    --background: var(--ion-background-color);
-    --color: var(--ion-text-color);
-    --border-width: 0;
-    --min-height: 60px;
+.callback {
+  padding-top: 22px;
+  padding-bottom: 45px;
 
-    padding: 12px 5px;
-  }
-
-  ion-title {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-  }
-
-  ion-back-button {
-    // --color: var(--main-color);
-    --icon-font-size: 22px;
-    --padding-start: 0;
-    --padding-end: 0;
+  .callback-form {
+    width: 100%;
+    max-width: 650px;
+    margin-inline: auto;
   }
 }
-.container-fluid {
-  width: 100%;
-  margin-inline: auto;
 
-  padding-inline: 12px;
+/* =========================================
+   SECTION HEADING
+   ========================================= */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
 
-  @media (min-width: 576px) {
-    padding-inline: 16px;
+  .dashed {
+    display: block;
+    width: 15px;
+    height: 2px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    background-color: $main-color;
   }
 
-  @media (min-width: 768px) {
-    padding-inline: 48px;
+  h1 {
+    margin: 0;
+    color: $main-color !important;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.4;
+  }
+}
+/* =========================================
+   FORM CONTENT
+   ========================================= */
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* =========================================
+   FORM SECTION
+   ========================================= */
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding-top: 21px;
+  border-top: 1px solid $border-color;
+}
+
+.form-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 1px;
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    color: $main-color;
+    background: rgba(14, 125, 63, 0.08);
+    border-radius: 9px;
+    font-size: 12px;
   }
 
-  @media (min-width: 992px) {
-    padding-inline: 48px;
+  span {
+    color: $text-color;
+    font-size: 13px;
+    font-weight: 750;
+  }
+}
+
+/* =========================================
+   FORM FIELDS
+   ========================================= */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    color: $text-color;
+    font-size: 13px;
+    font-weight: 650;
+    margin: 0;
   }
 
-  @media (min-width: 1200px) {
-    padding-inline: 48px;
+  .form-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 15px;
+
+    color: $text-color;
+    background: $surface;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 450;
+
+    outline: none;
+    box-shadow: 0 2px 7px rgba(20, 40, 25, 0.025);
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: #a1aaa3;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    &:hover:not(:disabled):not(.is-invalid) {
+      border-color: rgba(14, 125, 63, 0.35);
+    }
+
+    &:focus {
+      border-color: $main-color;
+      background: $surface;
+      box-shadow: 0 0 0 3px rgba(14, 125, 63, 0.09);
+    }
+
+    &.is-invalid {
+      border-color: #dc5555;
+      background-image: none;
+      box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.055);
+
+      &:focus {
+        border-color: #dc5555;
+        box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.09);
+      }
+    }
+
+    &:disabled {
+      background: rgba(120, 120, 120, 0.06);
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
   }
 
-  @media (min-width: 1400px) {
-    padding-inline: 48px;
+  textarea.form-control {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.7;
   }
 
-  @media (min-width: 1600px) {
-    padding-inline: 64px;
+  /* Validation */
+
+  .validation-message {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #dc5555 !important;
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1.5;
+
+    i {
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+  }
+}
+
+/* =========================================
+   SUBMIT BUTTON
+   ========================================= */
+
+.submit {
+  padding-top: 5px;
+
+  .main-btn {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    color: #fff;
+    background: linear-gradient(120deg, $main-color, $second-color);
+
+    border: 0;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+
+    box-shadow: 0 5px 14px rgba(14, 125, 63, 0.17);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+
+    i {
+      font-size: 13px;
+    }
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 7px 18px rgba(14, 125, 63, 0.23);
+      transform: translateY(-2px);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+  }
+
+  .submit-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 13px;
+
+    color: $muted-color;
+    font-size: 11px;
+
+    i {
+      color: $main-color !important;
+      font-size: 11px;
+    }
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 576px) {
+  .callback {
+    padding-top: 18px;
+    padding-bottom: 32px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+
+    h1 {
+      font-size: 22px;
+    }
+
+    span {
+      font-size: 11px;
+    }
+  }
+
+  .form-content {
+    gap: 22px;
+  }
+
+  .form-section {
+    gap: 15px;
+    padding-top: 18px;
+  }
+
+  .form-field {
+    gap: 7px;
+
+    label {
+      font-size: 12px;
+    }
+
+    .form-control {
+      min-height: 46px;
+      padding: 12px 13px;
+      font-size: 12px;
+
+      &::placeholder {
+        font-size: 11px;
+      }
+    }
+
+    textarea.form-control {
+      min-height: 105px;
+    }
+  }
+
+  .submit {
+    .main-btn {
+      min-height: 47px;
+      font-size: 12px;
+    }
   }
 }
