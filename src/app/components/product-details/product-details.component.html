@@ -1,6 +1,22 @@
 @if(productSlug != 'null'){ @if(productDetails){
 <div class="product-details position-relative py-3 container-fluid">
   <div class="option d-flex align-items-center gap-2 mx-3">
+    <!-- @if(token()){
+    <span
+      class="icon"
+      [class.active-shadow]="isFavorite()"
+      (click)="toggleFavorite()"
+    >
+      <i
+        class="fa-star"
+        [class.fa-solid]="isFavorite()"
+        [class.fa-regular]="!isFavorite()"
+        [class.main-color]="isFavorite()"
+      >
+      </i>
+    </span>
+    } -->
+
     <span
       class="icon"
       [class.active-shadow]="isFavorite()"
@@ -199,7 +215,7 @@
     </div>
     } @else {
     <div class="btn-cart d-flex justify-content-center align-items-center">
-      <button class="btn main-btn">Notify Me!</button>
+      <button class="btn main-btn" (click)="notify()">Notify Me!</button>
     </div>
     }
   </div>
@@ -230,7 +246,6 @@
                   [alt]="o.picture_alt"
                   [title]="o.picture_alt"
                   width="100%"
-                  loading="lazy"
                 />
               </ion-col>
             </ion-row>
@@ -266,40 +281,59 @@
         <div class="accessories ion-padding" slot="content">
           <ion-grid>
             <ion-row class="ion-justify-content-start ion-align-items-start">
-              @for (accessories of productDetails?.accessories; track $index) {
+              @for (accessories of productDetails?.accessories; track
+              accessories.id) {
               <ion-col size="12" class="ion-padding h-100 rounded-4">
-                <ion-card class="item h-100 text-center h-100 rounded-4 p-3">
-                  <div>
+                <ion-card class="item h-100 text-center rounded-4 p-3">
+                  <div class="accessory-image">
                     <img
                       loading="lazy"
-                      [src]="
-                        accessories?.selectedProp
-                          ? accessories?.selectedProp?.color?.picture
-                          : accessories?.picture1
-                      "
-                      [alt]="
-                        accessories?.selectedProp
-                          ? accessories?.selectedProp?.color?.picture_alt
-                          : accessories?.picture1_alt
-                      "
-                      [title]="
-                        accessories?.selectedProp
-                          ? accessories?.selectedProp?.color?.picture_alt
-                          : accessories?.picture1_alt
-                      "
+                      [src]="accessories?.picture1"
+                      [alt]="accessories?.picture1_alt || accessories?.name"
+                      [title]="accessories?.name"
                       class="img-fluid pin"
-                      loading="lazy"
                     />
                   </div>
 
-                  <h6 class="fw-bold">{{ accessories.name }}</h6>
+                  <h6 class="fw-bold">
+                    {{ accessories?.name }}
+                  </h6>
 
                   <span class="main-color fs-5 fw-bold my-2 d-inline-block">
-                    {{ accessories.price | number }} EGP
+                    {{ accessories?.price | number }} EGP
                   </span>
 
+                  <div class="availability mb-3">
+                    @if (accessories?.availability === 'In Stock') {
+                    <span class="in-stock">
+                      <i class="fa-solid fa-circle-check"></i>
+                      In Stock
+                    </span>
+                    } @else {
+                    <span class="out-of-stock">
+                      <i class="fa-solid fa-circle-xmark"></i>
+                      Out Of Stock
+                    </span>
+                    }
+                  </div>
+
                   <div class="btn-cart">
-                    <button class="btn main-btn">Add To Cart</button>
+                    <button
+                      class="btn main-btn"
+                      type="button"
+                      [disabled]="
+                        accessories?.availability !== 'In Stock' ||
+                        isAccessoryInCart(accessories?.id)
+                      "
+                      (click)="addToCartInRelated(accessories)"
+                    >
+                      @if (accessories?.availability !== 'In Stock') { Out Of
+                      Stock } @else if (isAccessoryInCart(accessories?.id)) {
+                      <i class="fa-solid fa-check me-2"></i>
+                      Already In Cart } @else {
+                      <i class="fa-solid fa-cart-plus me-2"></i>
+                      Add To Cart }
+                    </button>
                   </div>
                 </ion-card>
               </ion-col>
@@ -317,25 +351,58 @@
           <ion-grid>
             <ion-row class="ion-justify-content-start ion-align-items-start">
               @for (compare of productDetails?.comparison_products; track
-              $index) {
+              compare.id) {
               <ion-col size="12" class="ion-padding h-100 rounded-4">
-                <ion-card class="item h-100 text-center h-100 rounded-4 p-3">
-                  <div>
+                <ion-card class="item h-100 text-center rounded-4 p-3">
+                  <div class="accessory-image">
                     <img
                       loading="lazy"
                       [src]="compare?.picture1"
-                      [alt]="compare?.picture1_alt"
-                      [title]="compare?.picture1_alt"
+                      [alt]="compare?.picture1_alt || compare?.name"
+                      [title]="compare?.name"
                       class="img-fluid pin"
-                      loading="lazy"
+                      [routerLink]="'/product/' + compare.id"
                     />
                   </div>
 
-                  <h6 class="fw-bold">{{ compare.name }}</h6>
+                  <h6 class="fw-bold">{{ compare?.name }}</h6>
 
                   <span class="main-color fs-5 fw-bold my-2 d-inline-block">
-                    {{ compare.price | number }} EGP
+                    {{ compare?.price | number }} EGP
                   </span>
+
+                  <div class="availability mb-3">
+                    @if (compare?.availability === 'In Stock') {
+                    <span class="in-stock">
+                      <i class="fa-solid fa-circle-check"></i>
+                      In Stock
+                    </span>
+                    } @else {
+                    <span class="out-of-stock">
+                      <i class="fa-solid fa-circle-xmark"></i>
+                      Out Of Stock
+                    </span>
+                    }
+                  </div>
+
+                  <div class="btn-cart">
+                    <button
+                      class="btn main-btn"
+                      type="button"
+                      [disabled]="
+                        compare?.availability !== 'In Stock' ||
+                        isAccessoryInCart(compare?.id)
+                      "
+                      (click)="addToCartInRelated(compare)"
+                    >
+                      @if (compare?.availability !== 'In Stock') { Out Of Stock
+                      } @else if (isAccessoryInCart(compare?.id)) {
+                      <i class="fa-solid fa-check me-2"></i>
+                      Already In Cart } @else {
+                      <i class="fa-solid fa-cart-plus me-2"></i>
+                      Add To Cart }
+                    </button>
+                  </div>
                 </ion-card>
               </ion-col>
               }

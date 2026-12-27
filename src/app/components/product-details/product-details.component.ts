@@ -23,6 +23,7 @@ import { ToastrService } from 'ngx-toastr';
 import { from, Observable } from 'rxjs';
 import { Share } from '@capacitor/share';
 import { GlobalRefreshService } from 'src/core/services/global-refresh/global-refresh-service';
+import { AuthService } from 'src/core/services/auth/auth-service';
 
 @Component({
   selector: 'app-product-details',
@@ -359,6 +360,118 @@ export class ProductDetailsComponent implements OnInit {
     });
   }
 
+  addToCartInRelated(accessory: any): void {
+    if (!accessory?.id) {
+      this._ToastrService.error('Invalid product');
+      return;
+    }
+
+    if (accessory.availability !== 'In Stock') {
+      this._ToastrService.warning('This product is currently out of stock');
+      return;
+    }
+
+    const cartId = this._CartService.currentCartId();
+
+    if (!cartId) {
+      console.error('No active cart ID found');
+      this._ToastrService.error('Unable to identify your cart');
+      return;
+    }
+
+    const body = {
+      product: accessory.id,
+      product_property: null,
+      quantity: 1,
+      insurance: null,
+      branded_page_product: null,
+      cart: cartId,
+    };
+
+    console.log('Related Product Payload:', body);
+
+    this._CartService.addProductToCart(body).subscribe({
+      next: (res) => {
+        this._ToastrService.success('Product added to cart');
+
+        this._CartService.getCartCount();
+
+        this._CartService.getCart().subscribe({
+          next: (cartRes) => {
+            this.cartProducts = cartRes?.cartproduct || [];
+          },
+          error: (err) => {
+            console.error('Cart Refresh Error:', err);
+          },
+        });
+
+        console.log('Added To Cart:', res);
+      },
+
+      error: (err) => {
+        console.error('Add To Cart Error:', err);
+
+        this._ToastrService.error(
+          err?.error?.detail || 'Unable to add product to cart'
+        );
+      },
+    });
+  }
+
+  isAccessoryInCart(productId: number): boolean {
+    return this.cartProducts.some((item: any) => {
+      const cartProductId = item?.product?.id ?? item?.product;
+
+      return (
+        Number(cartProductId) === Number(productId) && !item?.product_property
+      );
+    });
+  }
+
+  private readonly _AuthService = inject(AuthService);
+
+  token = this._AuthService.token; // مرتبط بـ AuthService
+
+  notify(): void {
+    if (!this.token()) {
+      this._ToastrService.warning(
+        'Please log in to receive notifications when this product is back in stock.'
+      );
+      return;
+    }
+
+    if (!this.productId) {
+      this._ToastrService.error(
+        'Product Not Found, Unable to identify this product. Please try again.'
+      );
+      return;
+    }
+
+    this._CartService.notifyWhenStock(this.productId).subscribe({
+      next: (res) => {
+        this._ToastrService.success(
+          'You will be notified when this product is in stock'
+        );
+      },
+
+      error: (err) => {
+        console.error('Notify When Stock Error:', err);
+
+        if (err?.status === 401 || err?.status === 403) {
+          this._ToastrService.warning(
+            'Please log in to receive back-in-stock notifications.'
+          );
+          return;
+        }
+
+        this._ToastrService.error(
+          err?.error?.detail ||
+            'Something went wrong while setting up your notification. Please try again.'
+        );
+      },
+    });
+  }
+
   /* ================================================
     6) Favorites Login
   ================================================ */
@@ -421,7 +534,14 @@ export class ProductDetailsComponent implements OnInit {
             'Product added to favorites successfully'
           );
         },
-        error: () => {
+        error: (err) => {
+          if (err.status === 401 || err.status === 403) {
+            this._ToastrService.warning(
+              'Please login to add products to your favorites.'
+            );
+            return;
+          }
+
           this._ToastrService.error(
             'Unable to add this product to your favorites. Please try again.'
           );
