@@ -1,4 +1,3 @@
-
 :host {
   display: block;
 
@@ -11,11 +10,9 @@
 
   --tabs-border: rgba(0, 114, 60, 0.07);
 
-  --tabs-shadow:
-    0 6px 28px rgba(0, 0, 0, 0.09),
-    0 2px 6px rgba(0, 0, 0, 0.035);
+  --tabs-shadow: 0 6px 28px rgba(0, 0, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.035);
 
-  transition: all .3s;
+  transition: all 0.3s;
 }
 
 /* =====================================
@@ -93,8 +90,7 @@
 
       will-change: transform;
 
-      transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.25s ease;
 
       &.visible {
@@ -144,8 +140,7 @@
         font-size: 28px !important;
         line-height: 1;
 
-        transition:
-          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
           color 0.25s ease;
       }
 
@@ -167,11 +162,8 @@
 
         transform: translateY(4px);
 
-        transition:
-          opacity 0.25s ease,
-          transform 0.25s ease,
-          max-height 0.25s ease,
-          margin-top 0.25s ease;
+        transition: opacity 0.25s ease, transform 0.25s ease,
+          max-height 0.25s ease, margin-top 0.25s ease;
       }
 
       /* Active State */
@@ -210,8 +202,8 @@
       .cart-count {
         position: absolute;
 
-        top: 3px;
-        inset-inline-start: calc(50% + 9px);
+        top: 5px;
+        inset-inline-start: calc(50% + 5px);
 
         min-width: 20px;
         height: 20px;
@@ -272,9 +264,7 @@
 
   --tabs-border: rgba(255, 255, 255, 0.06);
 
-  --tabs-shadow:
-    0 6px 28px rgba(0, 0, 0, 0.3),
-    0 2px 6px rgba(0, 0, 0, 0.2);
+  --tabs-shadow: 0 6px 28px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 /* =====================================
